@@ -6,7 +6,7 @@ public class Lecture {
     it so that it returns something other than a 1.
     */
     public int returnNotOne() {
-        return 1;
+        return 2;
     }
 
     /*
@@ -14,7 +14,7 @@ public class Lecture {
     it so that it returns something other than a 0.5.
     */
     public double returnNotHalf() {
-        return 0.5;
+        return 0.51;
     }
 
     /*
@@ -45,7 +45,7 @@ public class Lecture {
     */
     public boolean returnTrueFromIf() {
         if (true) {
-            return false;
+            return true;
         }
 
         return false;
@@ -69,9 +69,7 @@ public class Lecture {
     */
     public boolean returnTrueWhenGreaterThanFive(int number) {
         if (number > 5) {
-
-        } else {
-
+            return true;
         }
         return false;
     }
@@ -180,8 +178,23 @@ public class Lecture {
 
     public double returnPizzaCost(char size, int numberOfToppings) {
         // You can declare variables in methods. Declare a variable to hold the cost of the pizza.
-        // Set its value based on the size. Then add the cost for the toppings and return the total cost
-        return 0.0;
-    }
+        double pizzaCost;
+        double toppingsCost;
 
+        // Set its value based on the size. Then add the cost for the toppings and return the total cost
+        if (size == 's') {
+            pizzaCost = SMALL;
+        }else if (size == 'm') {
+            pizzaCost = MEDIUM;
+        } else {
+            pizzaCost = LARGE;
+        }
+        if (numberOfToppings <= 3) {
+            toppingsCost = numberOfToppings * UNDER_3_TOPPINGS; // number of toppings x cost
+        } else {
+            toppingsCost = numberOfToppings * OVER_3_TOPPINGS; // number of toppings x cost
+        }
+        pizzaCost = pizzaCost + toppingsCost;
+        return pizzaCost;
+    }
 }
