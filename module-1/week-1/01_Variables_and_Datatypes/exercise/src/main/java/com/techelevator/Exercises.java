@@ -521,9 +521,9 @@ public class Exercises {
 		Example: "John", "Smith, "D" —> "Smith, John D."
 	    */
         String firstName = "Grace";
-        String lastname = "Hopper";
+        String lastName = "Hopper";
         String middleInitial = "B";
-        String fullName = lastname + ", " + firstName + " " + middleInitial + "."; // expected result Hopper, Grace B.
+        String fullName = lastName + ", " + firstName + " " + middleInitial + "."; // expected result Hopper, Grace B.
 
 
 	    /* Exercise 53

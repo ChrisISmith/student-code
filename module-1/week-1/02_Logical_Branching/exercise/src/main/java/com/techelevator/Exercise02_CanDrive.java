@@ -38,6 +38,10 @@ public class Exercise02_CanDrive {
     canDrive(false, true, 23) ➔ false
      */
     public boolean canDrive(boolean hasPermit, boolean withLicensedPassenger, int passengerAge) {
+        final int LEGAL_AGE = 21;
+        if (hasPermit && withLicensedPassenger && passengerAge >= LEGAL_AGE) {
+            return true;
+        }
         return false;
     }
 
@@ -52,6 +56,16 @@ public class Exercise02_CanDrive {
     canDrive(false, true, 23, true) ➔ false
      */
     public boolean canDrive(boolean hasPermit, boolean withLicensedPassenger, int passengerAge, boolean isPassengerOurGuardian) {
+        final int LEGAL_AGE = 21;
+        final int GUARDIAN_AGE = 18;
+        if (hasPermit && withLicensedPassenger) {
+            if (passengerAge >= LEGAL_AGE) {
+                return true;
+            } else if (isPassengerOurGuardian && passengerAge >= GUARDIAN_AGE) {
+                return true;
+            }
+
+        }
         return false;
     }
 }
