@@ -26,7 +26,10 @@ public class Exercise04_HotelReservation {
     calculateStayTotal(3) ➔ 269.97
      */
     public double calculateStayTotal(int numberOfNights) {
-        return 0.0;
+        if (numberOfNights < MINIMUM_NIGHTS_FOR_DISCOUNT_RATE) {
+            return numberOfNights * DAILY_RATE;
+        }
+        return numberOfNights * DISCOUNT_RATE;
     }
 
     /*
@@ -41,7 +44,12 @@ public class Exercise04_HotelReservation {
     calculateStayTotal(3, true) ➔ 344.97
      */
     public double calculateStayTotal(int numOfTotalNights, boolean includesParking) {
-        return 0.0;
+        double parkingCost = includesParking ? PARKING_RATE : 0.00;
+
+        if (numOfTotalNights < MINIMUM_NIGHTS_FOR_DISCOUNT_RATE) {
+            return numOfTotalNights * (DAILY_RATE + parkingCost);
+        }
+        return numOfTotalNights * (DISCOUNT_RATE + parkingCost);
     }
 
     /*
@@ -61,6 +69,12 @@ public class Exercise04_HotelReservation {
     calculateStayTotal(3, true, true) ➔ 364.97
      */
     public double calculateStayTotal(int numOfTotalNights, boolean includesParking, boolean includesLateCheckout) {
-        return 0.0;
+        double parkingCost = includesParking ? PARKING_RATE : 0.00;
+        double lateCheckOut = includesLateCheckout ? LATE_CHECKOUT_FEE : 0.00;
+
+        if (numOfTotalNights < MINIMUM_NIGHTS_FOR_DISCOUNT_RATE) {
+            return numOfTotalNights * (DAILY_RATE + parkingCost) + lateCheckOut;
+        }
+        return numOfTotalNights * (DISCOUNT_RATE + parkingCost) + lateCheckOut;
     }
 }

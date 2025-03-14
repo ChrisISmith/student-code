@@ -72,13 +72,14 @@ public class Exercise03_ShippingTotal {
      */
 
     public double calculateShippingTotal(int weightPounds, boolean hasDiscount) {
-        int weightPounds = 10;
         double overCost = OVER_40_LB_RATE * weightPounds;
         double underCost = UP_TO_40_LB_RATE * weightPounds;
-        double discountPrice = hasDiscount ? 0.0 : 0.1;
+        double discountPrice = 0.1;
         double cost = weightPounds <= 40 ? underCost : overCost;
-        double finalprice = cost - (cost * discountPrice);
-        return finalprice;
+        if (hasDiscount){
+            cost = cost - (cost * discountPrice);
+        }
+        return cost;
     }
 
 }

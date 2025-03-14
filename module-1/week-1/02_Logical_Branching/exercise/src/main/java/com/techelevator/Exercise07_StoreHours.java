@@ -32,7 +32,8 @@ public class Exercise07_StoreHours {
     isStoreOpen(22) ➔ false
      */
     public boolean isStoreOpen(int currentHour) {
-        return false;
+
+        return currentHour >= 8 && currentHour < 17;
     }
 
     /*
@@ -57,6 +58,9 @@ public class Exercise07_StoreHours {
     isStoreOpen(12, 'S') ➔ false
      */
     public boolean isStoreOpen(int currentHour, char currentDay) {
+        if (currentDay == 'M' || currentDay == 'W' || currentDay == 'F') {
+            return currentHour >= 8 && currentHour < 17;
+        }
         return false;
     }
 
@@ -75,6 +79,18 @@ public class Exercise07_StoreHours {
     isStoreOpen(9, 'S', true) ➔ true
      */
     public boolean isStoreOpen(int currentHour, char currentDay, boolean isSummer) {
+        if (isSummer) {
+            if (currentDay == 'M' || currentDay == 'F') {
+                return currentHour >= 8 && currentHour < 17;
+            }else if (currentDay == 'W'){
+                return currentHour >= 8 && currentHour < 20;
+            }else if (currentDay == 'S') {
+                return currentHour >= 9 && currentHour < 15;
+            }
+        }
+        if (currentDay == 'M' || currentDay == 'W' || currentDay == 'F') {
+            return currentHour >= 8 && currentHour < 17;
+        }
         return false;
     }
 }
