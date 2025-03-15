@@ -25,7 +25,7 @@ public class Exercise04_Cards {
     getFirstCard(["K-C", "Q-D", "J-H", "10-S", "Q-C"]) → "K-C"
     */
     public String getFirstCard(String[] hand) {
-        return "";
+        return hand[0]; //first card in the hand is element 0
     }
 
     /*
@@ -42,7 +42,14 @@ public class Exercise04_Cards {
     discardFirstCard(["K-C", "Q-D", "J-H", "10-S", "Q-C"]) → ["Q-D", "J-H", "10-S", "Q-C"]
      */
     public String[] discardFirstCard(String[] hand) {
-        return new String[] {};
+        String[] newHand = new String[hand.length - 1];
+        int j = 0;
+
+        for(int i = 1; i < hand.length; i++) {
+            newHand[j] = hand[i];
+            j++;
+        }
+        return newHand;
     }
 
     /*
@@ -61,6 +68,21 @@ public class Exercise04_Cards {
     discardTopCard([]) → []
      */
     public String[] discardTopCard(String[] remainingDeck) {
-        return new String[] {};
+        String[] newDeck;
+        newDeck = new String[]{};
+
+        int j = 0;
+
+        if(remainingDeck.length <= 1) {
+            return newDeck;
+        }
+
+        newDeck = new String[remainingDeck.length - 1];
+
+        for(int i = 1; i < remainingDeck.length; i++) {
+            newDeck[j] = remainingDeck[i];
+            j++;
+        }
+        return newDeck;
     }    
 }

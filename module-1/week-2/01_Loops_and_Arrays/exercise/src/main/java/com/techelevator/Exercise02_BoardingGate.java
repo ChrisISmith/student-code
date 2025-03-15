@@ -27,7 +27,12 @@ public class Exercise02_BoardingGate {
     generateSeatingChart(2) → [AVAILABLE, AVAILABLE]
      */
     public boolean[] generateSeatingChart(int numberOfSeats) {
-        return new boolean[] {};
+        boolean[] planSeatingChart = new boolean[numberOfSeats];
+        for (int i = 0; i < numberOfSeats; i++) {
+            planSeatingChart[i] = AVAILABLE;
+        }
+
+        return planSeatingChart;
     }
 
     /*
@@ -46,7 +51,14 @@ public class Exercise02_BoardingGate {
     getAvailableSeatCount([]) → 0
      */
     public int getAvailableSeatCount(boolean[] seatingChart) {
-        return 0;
+        int availableSeats = 0;
+
+        for(int i = 0; i < seatingChart.length; i++) {
+            if(seatingChart[i] == AVAILABLE) {
+                availableSeats += 1;
+            }
+        }
+        return availableSeats;
     }
 
     /*
@@ -62,7 +74,23 @@ public class Exercise02_BoardingGate {
     getNumberOfFullRows([OCCUPIED, AVAILABLE, AVAILABLE, OCCUPIED, AVAILABLE, AVAILABLE]) → 0
      */
     public int getNumberOfFullRows(boolean[] seatingChart) {
-        return 0;
+        int fullRows = 0;
+        int occupiedSeat = 0;
+
+        for(int i = 0; i < seatingChart.length; i++) {
+
+            if(seatingChart[i] == OCCUPIED) {
+                occupiedSeat += 1;
+            }
+            if(i % 3 == 2) {
+                if(occupiedSeat == 3){
+                    fullRows += 1;
+                }
+                occupiedSeat = 0;
+            }
+
+        }
+        return fullRows;
     }
 
 }

@@ -43,8 +43,15 @@ public class Exercise01_StoreOrders {
 	 createOrder() → [10, 40, 31, 41]
      */
     public int[] createOrder() {
-        return new int[] {};
-    }
+
+        int[] customerOrder = new int[4];
+        customerOrder[0] = SMALL_CHEESE;
+        customerOrder[1] = CALZONE;
+        customerOrder[2] = LARGE_PEPPERONI;
+        customerOrder[3] = SPAGHETTI_PIE;
+
+        return customerOrder;
+        }
 
     /*
     Sally realized that she needed to know how many calzones her shop sells per day.
@@ -61,7 +68,14 @@ public class Exercise01_StoreOrders {
     getCalzoneSales([]) → 0
      */
     public int getCalzoneSales(int[] orders) {
-        return 0;
+        int calzoneCount = 0;
+
+        for (int i = 0; i < orders.length; i++) {
+            if (orders[i] == CALZONE) {
+                calzoneCount += 1;
+            }
+        }
+        return calzoneCount;
     }
 
     /*
@@ -79,6 +93,20 @@ public class Exercise01_StoreOrders {
     getCheesePizzaRevenue([SMALL_PEPPERONI, MEDIUM_PEPPERONI]) → 0
      */
     public int getCheesePizzaRevenue(int[] orders) {
-        return 0;
+        int cheesePizzaCost = 0;
+        final int SMALL_PRICE = 8;
+        final int MEDIUM_PRICE = 11;
+        final int LARGE_PRICE = 14;
+
+        for (int i = 0; i < orders.length; i++) {
+            if (orders[i] == SMALL_CHEESE) {
+                cheesePizzaCost += SMALL_PRICE;
+            } else if (orders[i] == MEDIUM_CHEESE) {
+                cheesePizzaCost += MEDIUM_PRICE;
+            } else if (orders[i] == LARGE_CHEESE) {
+                cheesePizzaCost += LARGE_PRICE;
+            }
+        }
+        return cheesePizzaCost;
     }
 }
