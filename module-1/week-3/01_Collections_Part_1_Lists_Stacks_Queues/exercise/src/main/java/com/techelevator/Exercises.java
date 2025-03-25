@@ -16,7 +16,11 @@ public class Exercises {
 	 array2List( {"Left", "Right", "Forward", "Back"} )  ->  ["Left", "Right", "Forward", "Back"]
 	 */
 	public List<String> array2List(String[] stringArray) {
-		return null;
+        List<String> listOutput = new ArrayList<>();
+        for(String listInput : stringArray) {
+            listOutput.add(listInput);
+        }
+        return listOutput;
 	}
 
 	/*
@@ -26,7 +30,11 @@ public class Exercises {
 	 list2Array( ["Left", "Right", "Forward", "Back"] )  ->  {"Left", "Right", "Forward", "Back"}
 	 */
 	public String[] list2Array(List<String> stringList) {
-		return null;
+        String[] arrayOutput = new String[stringList.size()];
+        for (int i = 0; i < stringList.size(); i++) {
+            arrayOutput[i] = stringList.get(i);
+        }
+        return arrayOutput;
 	}
 
 	/*
@@ -37,17 +45,27 @@ public class Exercises {
 	 no4LetterWords( {"Jack", "Jill", "Jane", "John", "Jim"} )  ->  ["Jim"]
 	 */
 	public List<String> no4LetterWords(String[] stringArray) {
-		return null;
+        List<String> listOutput = new ArrayList<>();
+        for(String listInput : stringArray) {
+            if (listInput.length() != 4) { // when not length 4
+                listOutput.add(listInput);
+            }
+        }
+        return listOutput;
 	}
 
 	/*
-	 Given an array of ints, divide each int by 2, and return an ArrayList of Doubles.
+	 Given an array cdof ints, divide each int by 2, and return an ArrayList of Doubles.
 	 arrayInt2ListDouble( {5, 8, 11, 200, 97} ) -> [2.5, 4.0, 5.5, 100, 48.5]
 	 arrayInt2ListDouble( {745, 23, 44, 9017, 6} ) -> [372.5, 11.5, 22, 4508.5, 3]
 	 arrayInt2ListDouble( {84, 99, 3285, 13, 877} ) -> [42, 49.5, 1642.5, 6.5, 438.5]
 	 */
 	public List<Double> arrayInt2ListDouble(int[] intArray) {
-		return null;
+        List<Double> listOutput = new ArrayList<>();
+        for(double doubleInput : intArray) {
+            listOutput.add(doubleInput / 2);
+        }
+        return listOutput;
 	}
 
 	/*
@@ -57,8 +75,15 @@ public class Exercises {
 	 findLargest( [-2, -6, -8] ) -> -2
 	 */
 	public Integer findLargest(List<Integer> integerList) {
-		return null;
-	}
+        int largestInt = integerList.get(0);
+
+        for (int i = 1; i < integerList.size(); i++) {
+            if (largestInt <= integerList.get(i)) {
+                largestInt = integerList.get(i);
+            }
+        }
+        return largestInt;
+    }
 
 	/*
 	 Given an array of Integers, return a List of Integers containing just the odd values.
@@ -67,7 +92,13 @@ public class Exercises {
 	 oddOnly( {734, 233, 782, 811, 3, 9999} ) -> [233, 811, 3, 9999]
 	 */
 	public List<Integer> oddOnly(Integer[] integerArray) {
-		return null;
+        List<Integer> listOddOutput = new ArrayList<>();
+        for(Integer listInput : integerArray) {
+            if(listInput % 2 != 0) {
+                listOddOutput.add(listInput);
+            }
+        }
+        return listOddOutput;
 	}
 
 	/*
@@ -78,6 +109,14 @@ public class Exercises {
 	 foundIntTwice( [9, 9, 44, 2, 88, 9], 9) -> true
 	 */
 	public boolean foundIntTwice(List<Integer> integerList, int intToFind) {
+        int count = 0;
+        for (int i = 0; i < integerList.size(); i++) {
+            if(integerList.get(i) == intToFind)
+                count++;
+        }
+        if (count >= 2) {
+            return true;
+        }
 		return false;
 	}
 
@@ -94,7 +133,19 @@ public class Exercises {
 	HINT: To convert an Integer x to a String, you can use x.toString() in your code. For example, if x = 1, then x.toString() returns "1."
 	 */
 	public List<String> fizzBuzzList(Integer[] integerArray) {
-		return null;
+        List<String> listOutput = new ArrayList<>();
+        for(int listInput : integerArray) {
+            if(listInput % 3 == 0 && listInput % 5 == 0) {  //if both divisible by 3 and 5
+                listOutput.add("FizzBuzz");
+            }else if(listInput % 5 == 0) {  // if divisible by 5
+                listOutput.add("Buzz");
+            }else if(listInput % 3 == 0) {  // if divisible by 3
+                listOutput.add("Fizz");
+            }else {  // for all other numbers
+                listOutput.add(String.valueOf(listInput));
+            }
+        }
+        return listOutput;
 	}
 
 	/*
@@ -107,7 +158,16 @@ public class Exercises {
      interleaveLists( [1, 2, 5, 8, 10], [4, 5, 6] )  ->  [1, 4, 2, 5, 5, 6, 8, 10]
 	 */
 	public List<Integer> interleaveLists(List<Integer> listOne, List<Integer> listTwo) {
-		return null;
+        List<Integer> combinedIntList = new ArrayList<>();
+        for (int i = 0; i < listOne.size() || i < listTwo.size(); i++) {
+            if (i < listOne.size() ){
+                combinedIntList.add(listOne.get(i));
+            }
+            if (i < listTwo.size() ){
+                combinedIntList.add(listTwo.get(i));
+            }
+        }
+        return combinedIntList;
 	}
 
 }
