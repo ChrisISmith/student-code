@@ -22,7 +22,18 @@ public class Exercises {
 	 *
 	 */
 	public Map<String, String> animalGroupName() {
-		return null;
+        Map<String, String> animals = new HashMap<String, String>();
+        animals.put("rhino", "crash");
+        animals.put("giraffe", "tower");
+        animals.put("elephant", "herd");
+        animals.put("lion", "pride");
+        animals.put("crow", "murder");
+        animals.put("pigeon", "kit");
+        animals.put("flamingo", "pat");
+        animals.put("deer", "herd");
+        animals.put("dog", "pack");
+        animals.put("crocodile", "float");
+		return animals;
 	}
 
 	/*
@@ -47,7 +58,14 @@ public class Exercises {
 	 *
 	 */
 	public double isItOnSale(Map<String, Double> itemsOnSale, String itemNumber) {
-		return -1.0;
+        if (itemNumber == null || itemNumber.isEmpty()) { // check if is empty, or is null,
+            return 0.00;
+        }
+        String upperCaseItemNumber = itemNumber.toUpperCase();  // remove case sensitivity
+        if (!itemsOnSale.containsKey(upperCaseItemNumber)) {
+            return 0.00;
+        }
+        return itemsOnSale.get(upperCaseItemNumber);
 	}
 
 	/*
@@ -63,7 +81,16 @@ public class Exercises {
 	 *
 	 */
 	public Map<String, Integer> robPeterToPayPaul(Map<String, Integer> peterPaul) {
-		return null;
+        int peterMoney = peterPaul.get("Peter");
+        int paulMoney = peterPaul.get("Paul");
+        int halfPeter = peterMoney / 2;
+        if(peterMoney > 0){
+            if(paulMoney < 1000) {
+                peterPaul.put("Peter", (peterMoney - halfPeter));
+                peterPaul.put("Paul", (halfPeter + paulMoney));
+            }
+        }
+		return peterPaul;
 	}
 
 	/*
@@ -76,7 +103,16 @@ public class Exercises {
 	 *
 	 */
 	public Map<String, Integer> peterPaulPartnership(Map<String, Integer> peterPaul) {
-		return null;
+        int peterMoney = peterPaul.get("Peter");
+        int paulMoney = peterPaul.get("Paul");
+        int quarterPeter = peterMoney / 4;
+        int quarterPaul = paulMoney / 4;
+        if (peterMoney >= 5000 && paulMoney >= 10000) {
+            peterPaul.put("Peter", (peterMoney - quarterPeter));
+            peterPaul.put("Paul", (paulMoney - quarterPaul));
+            peterPaul.put("Partnership", (quarterPeter + quarterPaul));
+        }
+		return peterPaul;
 	}
 
 	/*
@@ -91,7 +127,13 @@ public class Exercises {
 	 * beginningAndEnding(["muddy", "good", "moat", "good", "night"]) → {"g": "d", "m": "t", "n": "t"}
 	 */
 	public Map<String, String> beginningAndEnding(String[] words) {
-		return null;
+        Map<String, String> letters = new HashMap<String, String>();
+        for (String word : words) {
+            String firstChar = String.valueOf(word.charAt(0));
+            String lastChar = String.valueOf(word.charAt(word.length() - 1));
+            letters.put(firstChar, lastChar);
+        }
+		return letters;
 	}
 
 	/*
@@ -107,7 +149,16 @@ public class Exercises {
 	 *
 	 */
 	public Map<String, Integer> wordCount(String[] words) {
-		return null;
+        Map<String, Integer> numberOfWords = new HashMap<String, Integer>();
+
+        if (words == null){
+            return null;
+        }
+
+        for (String word : words) {
+            numberOfWords.put(word, numberOfWords.getOrDefault(word, 0) + 1);
+        }
+		return numberOfWords;
 	}
 
 	/*
@@ -122,7 +173,21 @@ public class Exercises {
 	 *
 	 */
 	public Map<Integer, Integer> integerCount(int[] ints) {
-		return null;
+        Map<Integer, Integer> numberOfNumbers = new HashMap<Integer, Integer>();
+
+        if (ints == null){
+            return null;
+        }
+
+        for (int number : ints) {
+            if (numberOfNumbers.containsKey(number)) {
+                numberOfNumbers.put(number, numberOfNumbers.get(number) + 1);
+            }else{
+                numberOfNumbers.put(number,1);
+            }
+
+        }
+        return numberOfNumbers;
 	}
 
 	/*
@@ -135,7 +200,21 @@ public class Exercises {
 	 *
 	 */
 	public Map<String, Boolean> wordMultiple(String[] words) {
-		return null;
+        Map<String, Boolean> moreWords = new HashMap<>();
+
+        if (words == null){
+            return null;
+        }
+        Map<String, Integer> wordCount = new HashMap<>();
+        for (String word : words) {
+            if (moreWords.containsKey(word)) {
+                moreWords.put(word, true);
+            }else{
+                moreWords.put(word, false);
+            }
+        }
+
+        return moreWords;
 	}
 
 	/*
@@ -150,7 +229,17 @@ public class Exercises {
 	 */
 	public Map<String, Integer> consolidateInventory(Map<String, Integer> mainWarehouse,
 			Map<String, Integer> remoteWarehouse) {
-		return null;
+        Map<String, Integer> combinedInventory = new HashMap<String, Integer>();
+
+        for (Map.Entry<String, Integer> inventory : mainWarehouse.entrySet()) {  // loop through main warehouse
+            combinedInventory.put(inventory.getKey(), inventory.getValue());
+
+        }
+        for (Map.Entry<String, Integer> inventory : remoteWarehouse.entrySet()) {
+            combinedInventory.merge(inventory.getKey(), inventory.getValue(), Integer::sum);
+        }
+
+		return combinedInventory;
 	}
 
 	/*
@@ -169,7 +258,28 @@ public class Exercises {
 	 *
 	 */
 	public Map<String, Integer> last2Revisited(String[] words) {
-		return null;
+        Map<String, Integer> countedRepeat = new HashMap<>();
+        if (words == null) {
+            return null;
+        }
+        for (String repeats : words) {
+            if (repeats.length() < 2) {
+                countedRepeat.put(repeats, 0);
+                continue;
+            }
+
+            String lastTwo = repeats.substring(repeats.length() - 2);
+            int counted = 0;
+
+            for (int i = 0; i < repeats.length() - 2; i++) {
+                if (repeats.substring(i, i + 2).equals(lastTwo)) {
+                    counted++;
+                }
+            }
+            countedRepeat.put(repeats, counted);
+        }
+
+        return countedRepeat;
 	}
 
 }
