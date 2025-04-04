@@ -1,6 +1,7 @@
 package com.techelevator;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.*;
 
 public class App {
@@ -31,6 +32,14 @@ public class App {
     private void loadData() {
 
         String[] dataset = Dataset.load();
+        for(String subSets : dataset) {
+
+            String[] SeperateLists = subSets.split(FIELD_DELIMITER);
+            titles.add(SeperateLists[TITLE_FIELD]);
+            authors.add(SeperateLists[AUTHOR_FIELD]);
+            publishedYears.add(Integer.parseInt(SeperateLists[PUBLISHED_YEAR_FIELD]));
+            prices.add(new BigDecimal (SeperateLists[PRICE_FIELD]));
+        }
 
         /*
          Requirement: 1
@@ -80,7 +89,9 @@ public class App {
                          Replace `displayTitlesList(titles)` with calls to the
                          `filterByTitle()` and `displaySearchResults()` methods.
                          */
-                        displayTitlesList(titles);
+
+                        displaySearchResults(filterByTitle(filterTitle), TITLE_FIELD);
+
                     } else if (searchBooksMenuSelection == 2) {
                         // Search by author
                         String filterAuthor = promptForString("Enter author: ");
@@ -89,7 +100,9 @@ public class App {
                          Replace `displayAuthorsList(authors)` with calls to the
                          `filterByAuthor()` and `displaySearchResults()` methods.
                          */
-                        displayAuthorsList(authors);
+
+                        displaySearchResults(filterByAuthor(filterAuthor), AUTHOR_FIELD);
+
                     } else if (searchBooksMenuSelection == 3) {
                         // Search by published year
                         int filterYear = promptForPublishedYear("Enter date (YYYY): ");
@@ -98,7 +111,9 @@ public class App {
                          Replace `displayPublishedYearsList(publishedYears)` with calls
                          to the `filterByPublishedYear()` and `displaySearchResults()` methods.
                          */
-                        displayPublishedYearsList(publishedYears);
+
+                        displaySearchResults(filterByPublishedYear(filterYear), PUBLISHED_YEAR_FIELD);
+
                     } else if (searchBooksMenuSelection == 4) {
                         // Search by published year range
                         int filterFromYear = promptForPublishedYear("Enter \"from\" date (YYYY): ");
@@ -108,7 +123,9 @@ public class App {
                          Replace `displayPublishedYearsList(publishedYears)` with calls
                          to the `filterByPublishedYearRange()` and `displaySearchResults()` methods.
                          */
-                        displayPublishedYearsList(publishedYears);
+
+                        displaySearchResults(filterByPublishedYearRange(filterFromYear,filterToYear), PUBLISHED_YEAR_FIELD);
+
                     } else if (searchBooksMenuSelection == 5) {
                         // Find the most recent books
                         /*
@@ -116,7 +133,9 @@ public class App {
                          Replace `displayPublishedYearsList(publishedYears)` with calls
                          to the `findMostRecentBooks()` and `displaySearchResults()` methods.
                          */
-                        displayPublishedYearsList(publishedYears);
+
+                        displaySearchResults(findMostRecentBooks(), PUBLISHED_YEAR_FIELD);
+
                     } else if (searchBooksMenuSelection == 6) {
                         // Search by price
                         double filterPrice = promptForPrice("Enter price: ");
@@ -125,7 +144,9 @@ public class App {
                          Replace `displayPricesList(prices)` with calls to the
                          `filterByPrice()` and `displaySearchResults()` methods.
                          */
-                        displayPricesList(prices);
+
+                        displaySearchResults(filterByPrice(filterPrice), PRICE_FIELD);
+
                     } else if (searchBooksMenuSelection == 7) {
                         // Search by price range
                         double filterFromPrice= promptForPrice("Enter \"from\" price: ");
@@ -135,7 +156,9 @@ public class App {
                          Replace `displayPricesList(prices)` with calls to the
                          `filterByPriceRange()` and `displaySearchResults()` methods.
                          */
-                        displayPricesList(prices);
+
+                        displaySearchResults(filterByPriceRange(filterFromPrice,filterToPrice), PRICE_FIELD);
+
                     } else if (searchBooksMenuSelection == 8) {
                         // Find the least expensive books
                         /*
@@ -143,7 +166,9 @@ public class App {
                          Replace `displayPricesList(prices)` with calls to the
                          `findLeastExpensiveBooks()` and `displaySearchResults()` methods.
                          */
-                        displayPricesList(prices);
+
+                        displaySearchResults(findLeastExpensiveBooks(), PRICE_FIELD);
+
                     } else if (searchBooksMenuSelection == 0) {
                         break;
                     }
@@ -160,6 +185,48 @@ public class App {
      Write the displaySearchResults(List<Integer> indexes) method.
      See README for additional details.
      */
+    /*
+    private void displaySearchResults(List<Integer> indexes){
+        for (Integer index : indexes) {
+            System.out.println(titles.get(index) + ": " + authors.get(index) + ": " + publishedYears.get(index) + ": $" + prices.get(index));
+            }
+        }
+    */
+    private void displaySearchResults(List<Integer> indexes, int primaryField) {
+       // sortSearchResults(indexes, primaryField);
+        for (Integer index : indexes) {
+            if (primaryField == TITLE_FIELD) {
+                System.out.println(titles.get(index) + ": " + authors.get(index) + ": " + publishedYears.get(index) + ": $" + prices.get(index));
+            } else if (primaryField == AUTHOR_FIELD) {
+                System.out.println(authors.get(index) + ": " + titles.get(index) + ": " + publishedYears.get(index) + ": $" + prices.get(index));
+            } else if (primaryField == PUBLISHED_YEAR_FIELD) {
+                System.out.println(publishedYears.get(index) + ": " + titles.get(index) + ": " + authors.get(index) + ": $" + prices.get(index));
+            } else if (primaryField == PRICE_FIELD) {
+                System.out.println("$" + prices.get(index) + ": " + titles.get(index) + ": " + authors.get(index) + ": " + publishedYears.get(index));
+            }
+        }
+    }
+
+
+ /*   private void sortSearchResults(List<Integer>indexes, int primaryField){
+        boolean didSwap = false;
+        int swap;
+        int stopIndex = indexes.size() - 2;
+        for (int i = 0; i < indexes.size(); i++) {
+            for (int j = 0; j <= stopIndex; j++) {
+                if(indexes.get(i) > indexes.get(i+1)) {
+                    didSwap = true;
+                    swap = indexes.get(i);
+                    indexes.add(i) = indexes.get(i+1);
+                    indexes.add(i+1) = swap;
+                }
+            }
+            if (didSwap == false) {
+                break;
+            }
+        }
+    }
+*/
 
     /*
      Requirement: 3a
@@ -167,7 +234,19 @@ public class App {
      See README for additional details.
      */
     private List<Integer> filterByTitle(String filterTitle) {
-        return null;
+        List<Integer> result = new ArrayList<Integer>();
+
+        if (filterTitle == null || filterTitle.isEmpty()) {
+            return new ArrayList<>(); // Return an empty list if the filterTitle is null or empty
+        }
+        for (int i = 0; i < titles.size(); i++) {
+            String test = titles.get(i);
+
+            if (test.toUpperCase().contains(filterTitle.toUpperCase())){
+                result.add(i);
+            }
+        }
+        return result;
     }
 
     /*
@@ -176,7 +255,19 @@ public class App {
      See README for additional details.
      */
     private List<Integer> filterByAuthor(String filterAuthor) {
-        return null;
+        List<Integer> result = new ArrayList<Integer>();
+
+        if (filterAuthor == null || filterAuthor.isEmpty()) {
+            return new ArrayList<>(); // Return an empty list if the filterAuthor is null or empty
+        }
+        for (int i = 0; i < authors.size(); i++) {
+            String test = authors.get(i);
+
+            if (test.toUpperCase().contains(filterAuthor.toUpperCase())){
+                result.add(i);
+            }
+        }
+        return result;
     }
 
     /*
@@ -185,7 +276,17 @@ public class App {
      See README for additional details.
      */
     private List<Integer> filterByPublishedYear(int filterYear) {
-        return null;
+        List<Integer> result = new ArrayList<Integer>();
+
+        if (filterYear <= 0) {
+            return new ArrayList<>(); // Return an empty list if the filterYear is equal to or less than zero
+        }
+        for (int i = 0; i < publishedYears.size(); i++) {
+            if (publishedYears.get(i) == filterYear){
+                result.add(i);
+            }
+        }
+        return result;
     }
 
     /*
@@ -194,14 +295,44 @@ public class App {
      See README for additional details.
      */
     private List<Integer> filterByPublishedYearRange(int filterFromYear, int filterToYear) {
-        return null;
-    }
+        List<Integer> result = new ArrayList<Integer>();
+
+        if ((filterFromYear <= 0) || (filterToYear <= 0)) {
+            return new ArrayList<>(); // Return an empty list if the filterFromYear or filterToYear is equal to or less than zero
+        }
+        if(filterFromYear > filterToYear){   // ensure the lower number comes first
+            int swap = filterFromYear;
+            filterFromYear = filterToYear;
+            filterToYear = swap;
+        }
+
+        for (int i = 0; i < publishedYears.size(); i++) {
+            if ((publishedYears.get(i) >= filterFromYear) && (publishedYears.get(i) <= filterToYear)){
+                result.add(i);
+            }
+        }
+        return result;    }
 
     /*
      Requirement: 7a
      Add the `private List<Integer> findMostRecentBooks()` method.
      See README for additional details.
      */
+    private List<Integer> findMostRecentBooks(){
+        List<Integer> result = new ArrayList<Integer>();
+        int mostRecent = 0;
+        for (int i = 0; i < publishedYears.size(); i++) {
+            if(mostRecent <= publishedYears.get(i)) {
+                mostRecent = publishedYears.get(i);
+            }
+        }
+        for (int i = 0; i < publishedYears.size(); i++) {
+            if(publishedYears.get(i) == mostRecent) {
+                result.add(i);
+            }
+        }
+        return result;
+    }
 
     /*
      Requirement: 8a
@@ -209,7 +340,18 @@ public class App {
      See README for additional details.
      */
     private List<Integer> filterByPrice(double filterPrice) {
-        return null;
+        List<Integer> result = new ArrayList<Integer>();
+        BigDecimal testPrice = new BigDecimal(filterPrice);
+
+        if (filterPrice <= 0) {
+            return new ArrayList<>(); // Return an empty list if the filterPrice is equal to or less than zero
+        }
+        for (int i = 0; i < prices.size(); i++) {
+            if (prices.get(i).compareTo(testPrice) != 1){
+                result.add(i);
+            }
+        }
+        return result;
     }
 
     /*
@@ -218,7 +360,25 @@ public class App {
      See README for additional details.
      */
     private List<Integer> filterByPriceRange(double filterFromPrice, double filterToPrice) {
-        return null;
+        List<Integer> result = new ArrayList<Integer>();
+
+        if ((filterFromPrice <= 0) || (filterToPrice <= 0)) {
+            return new ArrayList<>(); // Return an empty list if the filterFromPrice or filterToPrice is equal to or less than zero
+        }
+        if(filterFromPrice > filterToPrice) { // ensure the lower number comes first
+            double swap = filterFromPrice;
+            filterFromPrice = filterToPrice;
+            filterToPrice = swap;
+        }
+        BigDecimal testPrice1 = new BigDecimal(filterFromPrice);
+        BigDecimal testPrice2 = new BigDecimal(filterToPrice);
+
+        for (int i = 0; i < prices.size(); i++) {
+            if ((prices.get(i).compareTo(testPrice1) != -1) && (prices.get(i).compareTo(testPrice1) != 1)){
+                result.add(i);
+            }
+        }
+        return result;
     }
 
     /*
@@ -226,7 +386,21 @@ public class App {
      Add the `private List<Integer> findLeastExpensiveBooks()` method.
      See README for additional details.
      */
-
+    private List<Integer> findLeastExpensiveBooks() {
+        List<Integer> result = new ArrayList<Integer>();
+         BigDecimal lowestPrice = new BigDecimal(100.00);
+        for (int i = 0; i < prices.size(); i++) {
+            if (lowestPrice.compareTo(prices.get(i)) == -1 ) {
+                lowestPrice = prices.get(i);
+            }
+        }
+        for (int i = 0; i < prices.size(); i++) {
+            if (prices.get(i).compareTo(lowestPrice) == 0) {
+                result.add(i);
+            }
+        }
+        return result;
+    }
 
     // UI methods
 
