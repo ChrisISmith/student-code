@@ -3,6 +3,8 @@ package com.techelevator;
 import java.io.File;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class FizzWriter {
@@ -61,6 +63,23 @@ public class FizzWriter {
      * @throws IOException thrown if file could not be read, written, or other related error
      */
     public void writeFizzBuzzFile(File destinationFile, int startNumber, int endNumber, String fizzValue, String buzzValue) throws IOException {
+        try (PrintWriter writer = new PrintWriter(destinationFile)) {
+            String output;
+
+            for (int i = startNumber; i < (endNumber + 1) ; i++) {
+                if (((i % 3) == 0) && ((i % 5) == 0)) {
+                    output = (fizzValue + buzzValue);
+                } else if ((i % 5) == 0) {
+                    output = (buzzValue);
+                } else if ((i % 3) == 0) {
+                    output = (fizzValue);
+                } else {
+                    output = (String.valueOf(i));
+                }
+                writer.println(output);
+
+            }
+        }
 
 	}
 

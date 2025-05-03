@@ -1,6 +1,7 @@
 package com.techelevator;
 
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.Scanner;
@@ -66,7 +67,22 @@ public class FindAndReplace {
      * @throws IOException thrown if file could not be read, written, or other related error
      */
     public void writeReplacedTextFile(File sourceFile, File destinationFile, String searchTerm, String replacementTerm) throws IOException {
+        try (Scanner fileInput = new Scanner(sourceFile);
+             PrintWriter writer = new PrintWriter(destinationFile)) {
+            // Loop until the end of file is reached
+            while (fileInput.hasNextLine()) {
+                // Read the next line into 'lineOfText'
+                String lineToCompare = fileInput.nextLine();
+                if (lineToCompare.contains(searchTerm)) {
+                    lineToCompare = lineToCompare.replace(searchTerm, replacementTerm);
+                }
 
+                // Write the altered text to the output file.
+                writer.println(lineToCompare);
+
+            }
+
+        }
     }
 
     /**

@@ -1,6 +1,7 @@
 package com.techelevator;
 
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -10,6 +11,7 @@ public class WordSearch {
 
 	// Scanner for all user input. Don't create additional Scanners with System.in
 	private final Scanner userInput = new Scanner(System.in);
+
 
 	public static void main(String[] args) {
 		WordSearch wordSearch = new WordSearch();
@@ -71,8 +73,39 @@ public class WordSearch {
 	 * @throws IOException thrown if file could not be read or other related error
 	 */
 	public List<String> getMatchingLines(File file, String searchTerm, boolean isCaseSensitive, boolean includeLineNumbers) throws IOException {
+        List<String> foundTerms = new ArrayList<String>();
+        try (Scanner dataInput = new Scanner(file)) {
+            int lineNumber = 0;
+            // Loopuntil the end of the file is reached
+            while (dataInput.hasNextLine()) {
+                // Read the next line into the 'lineOfText'
+                lineNumber ++;
+                String lineToCompaire = dataInput.nextLine();
+                // compare the current line with the search term
+                if (isCaseSensitive){
+                    if (lineToCompaire.contains(searchTerm)) {
+                        //add line to the new array
+                        if (includeLineNumbers) {
+                            foundTerms.add(lineNumber + ") " + lineToCompaire);
+                        }else {
+                            foundTerms.add(lineToCompaire);
+                        }
+                    }
+                }else if (lineToCompaire.toUpperCase().contains(searchTerm.toUpperCase())){
+                    //add line to the new array
+                    if (includeLineNumbers) {
+                        foundTerms.add(lineNumber + ") " + lineToCompaire);
+                    }else {
+                        foundTerms.add(lineToCompaire);
+                    }
+                }
 
-		return new ArrayList<>();
+            }
+
+
+        }
+
+		return foundTerms;
 
 	}
 
@@ -82,8 +115,16 @@ public class WordSearch {
 	 * @return true if is a file and exists, otherwise false
 	 */
 	public boolean isFileValid(String path) {
+        File searchFile = new File(path);
+        try (Scanner fileInput = new Scanner(searchFile)) {
 
 		return true;
+
+        } catch (FileNotFoundException e) {
+            // Could not find the file at the specified path.
+            System.out.println("The file was not found: " + searchFile.getAbsolutePath());
+            return false;
+        }
 
 	}
 
