@@ -17,6 +17,7 @@ public class CatalogReader {
 
     // Scanner for all user input. Don't create additional Scanners with System.in
     private final Scanner userInput = new Scanner(System.in);
+    public LocalDateTime today;
 
     public Set<Item> bookLog = new HashSet<Item>();
     public Set<Item> movieLog = new HashSet<Item>();
@@ -110,9 +111,9 @@ public class CatalogReader {
 
     public void Createlogs() {
 
-        String bookLogPath = "src/main/resources/logs/book-log.dat";  // book log file
-        String movieLogPath = "src/main/resources/logs/movie-log.dat";  // movie log file
-        String toolLogPath = "src/main/resources/logs/tool-log.dat";  // tool log
+        String bookLogPath = "src/main/resources/logs/book-" + today + ".log";  // book log file
+        String movieLogPath = "src/main/resources/logs/movie-" + today + ".log";  // movie log file
+        String toolLogPath = "src/main/resources/logs/tool-" + today + ".log";  // tool log
         File bookFile = new File(bookLogPath);  // create file object for book-log.dat
         File movieFile = new File(movieLogPath);  // create file object for movie-log.dat
         File toolFile = new File(toolLogPath);  // create file object for tool-log.dat
@@ -122,17 +123,17 @@ public class CatalogReader {
              PrintWriter toolLogWriter = new PrintWriter(toolFile);) {
             for (Item bookItem : bookLog) {
                 LocalDateTime DateTime = null;
-                bookLogWriter.println("Book created on " + DateTime);
+                bookLogWriter.println("Book created on " + today);
                 bookLogWriter.println(bookItem);
             }
             for (Item movieItem : movieLog) {
                 LocalDateTime DateTime = null;
-                movieLogWriter.println("Movie created on " + DateTime);
+                movieLogWriter.println("Movie created on " + today);
                 movieLogWriter.println(movieItem);
             }
             for (Item toolItem : toolLog) {
                 LocalDateTime DateTime = null;
-                toolLogWriter.println("Tool created on " + DateTime);
+                toolLogWriter.println("Tool created on " + today);
                 toolLogWriter.println(toolItem);
             }
 

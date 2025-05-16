@@ -13,6 +13,7 @@ public class CatalogController {
     private final CatalogView view;
     private Map<String, List<Item>> fullCatalog;
 
+    public LocalDate today;
 
     private CatalogController(CatalogView view) {
         this.view = view;
@@ -51,12 +52,13 @@ public class CatalogController {
 
     private void viewLog() {  // menu option 6
         String itemLog = view.viewLog();
-        if ((itemLog != "book") || (itemLog != "movie") || (itemLog != "tool")) {
+        if ((itemLog != "book") && (itemLog != "movie") && (itemLog != "tool")) {
 
             view.notFound();  //  if not found say so
         }
 
-        String itemLogPath = "src/main/resources/logs/ " + itemLog + "-log.dat";  // path to the chosen log
+
+        String itemLogPath = "src/main/resources/logs/" +itemLog + "-" + today + ".log";;  // path to the chosen log
         File itemLogFile = new File(itemLogPath);  // create file object for book-log.dat
 
         try (Scanner logData = new Scanner(itemLogFile)) {
