@@ -15,7 +15,7 @@ public class CatalogController {
 
     public LocalDate today;
 
-    private CatalogController(CatalogView view) {
+    CatalogController(CatalogView view) {
         this.view = view;
     }
 
@@ -50,29 +50,7 @@ public class CatalogController {
 
     }
 
-    private void viewLog() {  // menu option 6
-        String itemLog = view.viewLog();
-        if ((itemLog != "book") && (itemLog != "movie") && (itemLog != "tool")) {
 
-            view.notFound();  //  if not found say so
-        }
-
-
-        String itemLogPath = "src/main/resources/logs/" +itemLog + "-" + today + ".log";;  // path to the chosen log
-        File itemLogFile = new File(itemLogPath);  // create file object for book-log.dat
-
-        try (Scanner logData = new Scanner(itemLogFile)) {
-            while (logData.hasNextLine()) {  //while there are more members loop through
-                String entry = logData.nextLine();
-                view.displayMessage(entry);
-            }
-
-        } catch (FileNotFoundException e) {
-            // Could not find the file at teh specified path.
-            System.out.println("The file was not found: " + itemLogFile.getAbsolutePath());
-        }
-
-    }
 
     private void displayFullCatalog() {  // menu option 1
         view.displayFullCatalog();
@@ -147,8 +125,32 @@ public class CatalogController {
             view.notFound();  //  if not found say so
 
         }
-    }
 
+
+    }
+    private void viewLog() {  // menu option 6
+        String itemLog = view.viewLog();
+        if ((itemLog != "book") && (itemLog != "movie") && (itemLog != "tool")) {
+
+            view.notFound();  //  if not found say so
+        }
+
+
+        String itemLogPath = "src/main/resources/logs/" + itemLog + "-" + today + ".log";;  // path to the chosen log
+        File itemLogFile = new File(itemLogPath);  // create file object for book-log.dat
+
+        try (Scanner logData = new Scanner(itemLogFile)) {
+            while (logData.hasNextLine()) {  //while there are more members loop through
+                String entry = logData.nextLine();
+                view.displayMessage(entry);
+            }
+
+        } catch (FileNotFoundException e) {
+            // Could not find the file at teh specified path.
+            System.out.println("The file was not found: " + itemLogFile.getAbsolutePath());
+        }
+
+    }
 
 }
 

@@ -27,7 +27,7 @@ public class CatalogReader {
 
     }
 
-    public Map<String,List<Item>> populateMap() {
+    public Map<String,List<Item>> populateMap() {  // creates teh map of members and their items 
 
 
         // set file to search
@@ -60,9 +60,9 @@ public class CatalogReader {
 
                         // check for the different item types
                         if (itemEntry.contains("book")) {  //  if item is a book create a new book object
-                            String[] itemInfo = catalogEntry.split("\\|");
+                            String[] itemInfo = itemEntry.split("\\|");
                             Book book = new Book(id, itemInfo[1], itemInfo[2], itemInfo[3]);
-                            memberItems.add(book);
+                            memberItems.add(book);  // adds a book item to the memberItems list
                             if (bookLog.contains(book.getItemName())) {
                                 continue;
                             } else {
@@ -71,9 +71,9 @@ public class CatalogReader {
 
 
                         } else if (itemEntry.contains("movie")) {  //  if item is a movie create a new movie object
-                            String[] itemInfo = catalogEntry.split("\\|");
+                            String[] itemInfo = itemEntry.split("\\|");
                             Movie movie = new Movie(id, itemInfo[1], itemInfo[2], itemInfo[3]);
-                            memberItems.add(movie);
+                            memberItems.add(movie);   // adds a movie item to the memberItems list
                             if (movieLog.contains(movie.getItemName())) {
                                 continue;
                             } else {
@@ -81,9 +81,9 @@ public class CatalogReader {
                             }
 
                         } else if (itemEntry.contains("tool")) {  //  if item is a tool create a new tool object
-                            String[] itemInfo = catalogEntry.split("\\|");
+                            String[] itemInfo = itemEntry.split("\\|");
                             Tool tool = new Tool(id, itemInfo[1], itemInfo[2], Integer.parseInt(itemInfo[3]));
-                            memberItems.add(tool);
+                            memberItems.add(tool);  // adds a tool item to the memberItems list
                             if (toolLog.contains(tool.getItemName())) {
                                 continue;
                             } else {
@@ -96,7 +96,7 @@ public class CatalogReader {
                         //  write to the log file
                     }
                 }
-                catalogMap.put(memberFullName, memberItems);
+                catalogMap.put(memberFullName, memberItems);  // add a member and the list of items to the map
             }
 
         } catch (FileNotFoundException e) {
@@ -138,7 +138,7 @@ public class CatalogReader {
             }
 
         }catch (FileNotFoundException e) {
-            // Could not find the file at teh specified path.
+            // Could not find the file at the specified path.
             System.out.println("The file was not found: " + bookFile.getAbsolutePath());
         }
     }
