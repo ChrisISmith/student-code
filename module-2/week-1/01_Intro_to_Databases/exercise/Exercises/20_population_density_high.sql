@@ -3,3 +3,7 @@
 -- Order the results by population density, highest first.
 -- (12 rows)
 
+select state_name, population, area, (population/area) as population_density
+from state
+where (population/area) > 100
+order by population_density desc

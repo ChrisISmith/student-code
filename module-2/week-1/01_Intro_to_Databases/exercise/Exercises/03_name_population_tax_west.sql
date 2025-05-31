@@ -2,3 +2,6 @@
 -- Order the results by sales tax, lowest first.
 -- (13 rows)
 
+select state_name, population, sales_tax
+from state
+where census_region = 'West';

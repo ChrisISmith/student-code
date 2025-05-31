@@ -2,3 +2,7 @@
 -- Order the results by area, largest first.
 -- (21 rows)
 
+select park_name, area
+from park 
+where area <= 700 and has_camping = true
+order by area desc

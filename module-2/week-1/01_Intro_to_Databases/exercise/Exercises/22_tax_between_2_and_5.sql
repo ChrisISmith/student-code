@@ -2,3 +2,7 @@
 -- Order the results by sales tax, lowest first.
 -- (15 rows)
 
+select state_name, sales_tax
+from state
+where sales_tax between 2 and 5
+order by sales_tax;

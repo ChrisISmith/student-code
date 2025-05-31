@@ -2,3 +2,7 @@
 -- Order the results by area, largest first.
 -- (3 rows)
 
+select state_name, population, area
+from state
+where census_region is null and area < 5000
+order by area desc;

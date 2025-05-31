@@ -2,3 +2,7 @@
 -- Order the results by state abbreviation alphabetically (A-Z), then by populatuon (highest first).
 -- (22 rows)
 
+select city_name, state_abbreviation, population
+from city
+where state_abbreviation in ('CO', 'AZ')
+order by state_abbreviation, population desc;

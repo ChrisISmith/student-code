@@ -2,3 +2,9 @@
 -- Order the results by park name alphabetically.
 -- (3 rows)
 
+select park_name, date_established, area
+from park
+where park_id in (select park_id
+				  from park_state
+				  where state_abbreviation in ('MO', 'WY'))
+order by park_name;
