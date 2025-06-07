@@ -2,3 +2,9 @@
 -- Order the results by title (A-Z).
 -- (81 rows)
 
+select title, tagline
+from movie m
+join movie_genre mg on mg.movie_id = m.movie_id
+join genre g on g.genre_id = mg.genre_id
+where g.genre_name = 'Fantasy'
+order by title

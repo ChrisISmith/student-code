@@ -2,3 +2,9 @@
 -- Order the results by release date, earliest to latest.
 -- (220 rows)
 
+select title, release_date
+from movie m
+join movie_genre mg on mg.movie_id = m.movie_id
+join genre g on g.genre_id = mg.genre_id
+where g.genre_name = 'Comedy'
+order by release_date asc

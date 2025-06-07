@@ -1,34 +1,49 @@
 -- INSERT
 
 -- Add Disneyland to the park table. (It was established on 7/17/1955, has an area of 2.1 square kilometers and does not offer camping.)
-
+insert into park (park_name, date_established, area, has_camping)
+values ('Disneyland', '1955-07-17', 2.1, false);
 
 -- Add Hawkins, IN (with a population of 30,000 and an area of 38.1 square kilometers) and Cicely, AK (with a popuation of 839 and an area of 11.4 square kilometers) to the city table.
-
+insert into city (city_name, state_abbreviation, population, area)
+values ('Hawkins', 'IN', 30000, 38.1),
+       ('Cicely', 'AK', 839, 11.4);
 
 -- Since Disneyland is in California (CA), add a record representing that to the park_state table.
-
+insert into park_state (park_id, state_abbreviation)
+values ((select park_id from park where park_name = 'Disneyland'), 'CA');
 
 
 -- UPDATE
 
 -- Change the state nickname of California to "The Happiest Place on Earth."
-
+update state
+set state_nickname = 'The Happiest Place on Earth'
+where state_abbreviation = 'CA';
 
 -- Increase the population of California by 1,000,000.
-
+update state
+set population = population + 1000000
+where state_abbreviation = 'CA';
 
 -- Change the capital of California to Anaheim.
-
+update state
+set capital = select city_id from city where city_name = 'Anaheim'
+where state_abbreviation = 'CA';
 
 -- Change California's nickname back to "The Golden State", reduce the population by 1,000,000, and change the capital back to Sacramento.
-
+update state
+set state_nickname = 'The Golden State'
+population = population -1000000
+capital = (select city_id from city where city_name = 'Sacramento')
+where state_abbreviation = 'CA';
 
 
 -- DELETE
 
 -- Delete Hawkins, IN from the city table.
-
+select * from city where city_name = 'Hawkins' and state_abbreviation = 'IN';
+delete from city where city_name = 'Hawkins' and state_abbreviation = 'IN';
 
 -- Delete all cities with a population of less than 1,000 people from the city table.
 

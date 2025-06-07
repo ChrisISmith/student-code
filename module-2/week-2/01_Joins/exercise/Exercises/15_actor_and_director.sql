@@ -2,3 +2,9 @@
 -- Order the results by movie title (A-Z)
 -- (73 rows)
 
+select title, person_name
+from movie m
+join movie_actor ma on ma.movie_id = m.movie_id
+join person p on p.person_id = ma.actor_id
+where m.director_id = ma.actor_id
+order by title

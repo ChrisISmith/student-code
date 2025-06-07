@@ -2,3 +2,9 @@
 -- Order the results by the actor names (A-Z) and then by movie title (A-Z).
 -- (48 rows)
 
+select person_name, title
+from person p
+join movie_actor ma on ma.actor_id = p.person_id
+join movie m on m.movie_id = ma.movie_id
+where person_name like '% Jones'
+order by person_name, title

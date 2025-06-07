@@ -2,3 +2,9 @@
 -- Order the results by release date, newest to oldest.
 -- (47 rows)
 
+select title, release_date
+from movie m
+join movie_actor ma on ma.movie_id = m.movie_id
+join person p on p.person_id = ma.actor_id
+where p.person_name = 'Tom Hanks'
+order by release_date desc

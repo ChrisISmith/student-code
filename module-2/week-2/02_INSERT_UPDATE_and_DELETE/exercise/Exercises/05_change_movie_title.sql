@@ -2,3 +2,6 @@
 --    movies came out, it was retroactively re-titled "Star Wars: A New Hope".
 --    Write an UPDATE query to change the title in the movie table to "Star Wars: A New Hope" (1 row)
 
+update movie
+set title = 'Star Wars: A New Hope'
+where movie_id = 11
