@@ -29,11 +29,14 @@ public class JdbcEmployeeDao implements EmployeeDao {
 		Employee employee = null;
 		String sql = EMPLOYEE_SELECT +
 				" WHERE e.employee_id=?";
-
-		SqlRowSet results = jdbcTemplate.queryForRowSet(sql, id);
-		if (results.next()) {
-			employee = mapRowToEmployee(results);
-		}
+        try {
+            SqlRowSet results = jdbcTemplate.queryForRowSet(sql, id);
+            if (results.next()) {
+                employee = mapRowToEmployee(results);
+            }
+        }catch (CannotGetJdbcConnectionException e) {
+                throw new DaoException("Unable to connect to server or database", e);
+        }
 
 		return employee;
 	}
@@ -43,11 +46,15 @@ public class JdbcEmployeeDao implements EmployeeDao {
 		List<Employee> allEmployees = new ArrayList<>();
 		String sql = EMPLOYEE_SELECT;
 
-		SqlRowSet results = jdbcTemplate.queryForRowSet(sql);
-		while (results.next()) {
-			Employee employeeResult = mapRowToEmployee(results);
-			allEmployees.add(employeeResult);
-		}
+        try {
+		    SqlRowSet results = jdbcTemplate.queryForRowSet(sql);
+		    while (results.next()) {
+			    Employee employeeResult = mapRowToEmployee(results);
+			    allEmployees.add(employeeResult);
+		    }
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        }
 
 		return allEmployees;
 	}
@@ -58,11 +65,15 @@ public class JdbcEmployeeDao implements EmployeeDao {
 		String sql = EMPLOYEE_SELECT +
 				" WHERE e.first_name ILIKE ? AND e.last_name ILIKE ?";
 
-		SqlRowSet results = jdbcTemplate.queryForRowSet(sql, "%" + firstName + "%", "%" + lastName + "%");
-		while (results.next()) {
-			Employee employeeResult = mapRowToEmployee(results);
-			allEmployees.add(employeeResult);
-		}
+        try {
+		    SqlRowSet results = jdbcTemplate.queryForRowSet(sql, "%" + firstName + "%", "%" + lastName + "%");
+		    while (results.next()) {
+			    Employee employeeResult = mapRowToEmployee(results);
+			    allEmployees.add(employeeResult);
+		    }
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        }
 
 		return allEmployees;
 	}
@@ -74,11 +85,15 @@ public class JdbcEmployeeDao implements EmployeeDao {
 				"JOIN project_employee pe ON e.employee_id = pe.employee_id " +
 				"WHERE pe.project_id = ?";
 
-		SqlRowSet results = jdbcTemplate.queryForRowSet(sql, projectId);
-		while (results.next()) {
-			Employee employeeResult = mapRowToEmployee(results);
-			allEmployees.add(employeeResult);
-		}
+        try {
+		    SqlRowSet results = jdbcTemplate.queryForRowSet(sql, projectId);
+		    while (results.next()) {
+			    Employee employeeResult = mapRowToEmployee(results);
+			    allEmployees.add(employeeResult);
+		    }
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        }
 
 		return allEmployees;
 	}
@@ -89,33 +104,86 @@ public class JdbcEmployeeDao implements EmployeeDao {
 		String sql = EMPLOYEE_SELECT +
 				" WHERE e.employee_id NOT IN (SELECT DISTINCT employee_id FROM project_employee)";
 
-		SqlRowSet results = jdbcTemplate.queryForRowSet(sql);
-		while (results.next()) {
-			Employee employeeResult = mapRowToEmployee(results);
-			allEmployees.add(employeeResult);
-		}
+        try {
+		    SqlRowSet results = jdbcTemplate.queryForRowSet(sql);
+		    while (results.next()) {
+			    Employee employeeResult = mapRowToEmployee(results);
+		    	allEmployees.add(employeeResult);
+		    }
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        }
 
 		return allEmployees;
 	}
 
 	@Override
 	public Employee createEmployee(Employee employee) {
-		throw new DaoException("createEmployee() not implemented");
+        Employee newEmployee;
+        String sql = "INSERT INTO employee (department_id, first_name, last_name, birth_date, hire_date) " +
+                "VALUES (?, ?, ?, ?, ?) RETURNING employee_id;";
+        try {
+            int newEmployeeId = jdbcTemplate.queryForObject(sql, int.class,
+                    employee.getDepartmentId(), employee.getFirstName(), employee.getLastName(), employee.getBirthDate(), employee.getHireDate());
+
+            newEmployee = getEmployeeById(newEmployeeId);
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        } catch (DataIntegrityViolationException e) {
+            throw new DaoException("createEmployee() not implemented");
+        }
+        return newEmployee;
 	}
 	
 	@Override
 	public Employee updateEmployee(Employee employee) {
-		throw new DaoException("updateEmployee() not implemented");
+        Employee updatedEmployee = null;
+        String sql = "UPDATE employee SET department_id = ?, first_name = ?, last_name = ?, birth_date = ?, hire_date = ? " +
+                "WHERE employee_id = ?;";
+
+        try {
+            int numberOfRows = jdbcTemplate.update(sql, employee.getDepartmentId(), employee.getFirstName(), employee.getLastName(),
+                    employee.getBirthDate(), employee.getHireDate(), employee.getId());
+
+            if (numberOfRows == 0) {
+                throw new DaoException("Zero rows affected, expected at least one");
+            } else {
+                updatedEmployee = getEmployeeById(employee.getId());
+            }
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        } catch (DataIntegrityViolationException e) {
+            throw new DaoException("updateEmployee() not implemented");
+        }
+        return updatedEmployee;
 	}
 
 	@Override
 	public int deleteEmployeeById(int id) {
-		throw new DaoException("deleteEmployeeById() not implemented");
+        int numberOfRows = 0;
+        String sql = "DELETE FROM employee WHERE employee_id = ?;";
+        try {
+            numberOfRows = jdbcTemplate.update(sql, id);
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        } catch (DataIntegrityViolationException e) {
+            throw new DaoException("deleteEmployeeById() not implemented");
+        }
+        return numberOfRows;
 	}
 
 	@Override
 	public int deleteEmployeesByDepartmentId(int departmentId) {
-		throw new DaoException("deleteEmployeeByDepartmentId() not implemented");
+        int numberOfRows = 0;
+        String sql = "DELETE FROM employee WHERE department_id = ?;";
+        try {
+            numberOfRows = jdbcTemplate.update(sql, departmentId);
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        } catch (DataIntegrityViolationException e) {
+            throw new DaoException("deleteEmployeeByDepartmentId() not implemented");
+        }
+        return numberOfRows;
 	}
 
 	private Employee mapRowToEmployee(SqlRowSet result) {

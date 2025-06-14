@@ -6,6 +6,7 @@ import java.util.List;
 
 public interface CollectionDao {
 
+
     /**
      * Get a list of all collections from the datastore.
      * The list is never null. It is empty if there are no collections in the datastore.
@@ -13,6 +14,7 @@ public interface CollectionDao {
      * @return all collections as a list of Collection objects
      */
     List<Collection> getCollections();
+
 
     /**
      * Get a collection from the datastore that has the given id.

@@ -29,11 +29,14 @@ public class JdbcProjectDao implements ProjectDao {
 		String sql = PROJECT_SELECT +
 				" WHERE p.project_id=?";
 
-		SqlRowSet results = jdbcTemplate.queryForRowSet(sql, projectId);
-		if (results.next()) {
-			project = mapRowToProject(results);
-		}
-
+        try {
+		    SqlRowSet results = jdbcTemplate.queryForRowSet(sql, projectId);
+		    if (results.next()) {
+		    	project = mapRowToProject(results);
+		    }
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        }
 		return project;
 	}
 
@@ -42,37 +45,97 @@ public class JdbcProjectDao implements ProjectDao {
 		List<Project> allProjects = new ArrayList<>();
 		String sql = PROJECT_SELECT;
 
-		SqlRowSet results = jdbcTemplate.queryForRowSet(sql);
-		while (results.next()) {
-			Project projectResult = mapRowToProject(results);
-			allProjects.add(projectResult);
-		}
-
+        try {
+		    SqlRowSet results = jdbcTemplate.queryForRowSet(sql);
+		    while (results.next()) {
+			    Project projectResult = mapRowToProject(results);
+			    allProjects.add(projectResult);
+		    }
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        }
 		return allProjects;
 	}
 
 	@Override
 	public Project createProject(Project newProject) {
-		throw new DaoException("createProject() not implemented");
+        Project newProjects;
+        String sql = "INSERT INTO project (name, from_date, to_date) " +
+                "VALUES (?, ?, ?) RETURNING project_id;";
+        try {
+            int newProjectId = jdbcTemplate.queryForObject(sql, int.class,
+                    newProject.getName(), newProject.getFromDate(), newProject.getToDate());
+
+            newProjects = getProjectById(newProjectId);
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        } catch (DataIntegrityViolationException e) {
+            throw new DaoException("createProject() not implemented");
+        }
+        return newProjects;
 	}
 	
 	@Override
 	public void linkProjectEmployee(int projectId, int employeeId) {
-		throw new DaoException("linkProjectEmployee() not implemented");
+        String sql = "INSERT INTO project_employee (project_id, employee_id)  " +
+                "VALUES (?,?);";
+        try {
+            jdbcTemplate.update(sql, projectId, employeeId);
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        } catch (DataIntegrityViolationException e) {
+            throw new DaoException("linkProjectEmployee() not implemented");
+        }
+
 	}
 
 	@Override
 	public void unlinkProjectEmployee(int projectId, int employeeId) {
-		throw new DaoException("unlinkProjectEmployee() not implemented");
+        String sql = "DELETE FROM book WHERE project_id = ? AND employee_id = ?;";
+
+        try {
+            jdbcTemplate.update(sql, projectId, employeeId);
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        } catch (DataIntegrityViolationException e) {
+            throw new DaoException("unlinkProjectEmployee() not implemented");
+        }
 	}
 
 	@Override
 	public Project updateProject(Project project) {
-		throw new DaoException("updateProject() not implemented");
+        Project updatedProject = null;
+        String sql = "UPDATE project SET name = ?, from_date = ?, to_date = ? " +
+                "WHERE project_id = ?;";
+        try {
+            int numberOfRows = jdbcTemplate.update(sql, project.getName(), project.getFromDate(), project.getToDate(),
+                    project.getId());
+
+            if (numberOfRows == 0) {
+                throw new DaoException("Zero rows affected, expected at least one");
+            } else {
+                updatedProject = getProjectById(project.getId());
+            }
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        } catch (DataIntegrityViolationException e) {
+            throw new DaoException("updateProject() not implemented");
+        }
+        return updatedProject;
 	}
+
 	@Override
 	public int deleteProjectById(int projectId) {
-		throw new DaoException("deleteProjectById() not implemented");
+        int numberOfRows = 0;
+        String sql = "DELETE FROM project WHERE project_id = ?;";
+        try {
+            numberOfRows = jdbcTemplate.update(sql, projectId);
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        } catch (DataIntegrityViolationException e) {
+            throw new DaoException("deleteProjectById() not implemented");
+        }
+        return numberOfRows;
 	}
 	
 	private Project mapRowToProject(SqlRowSet results) {

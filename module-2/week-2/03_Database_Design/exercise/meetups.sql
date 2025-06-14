@@ -157,7 +157,7 @@ INSERT INTO group_member (event_id , member_id)
 Values ((select event_id from event where event_name = 'Memories of GreyWin'), (select member-id from member where first_name = 'Jane'));
 
 INSERT INTO group_member (event_id , member_id)
-Values ((select event_id from event where event_name = 'ORIGINS Game Fair'), (select member-id from member where first_name = 'Chris'));
+Values ((select event_id from event where event_name = 'ORIGINS Game Fair'), (select member-id from member where first_name = 'Chrisgit '));
 
 INSERT INTO group_member (event_id , member_id)
 Values ((select event_id from event where event_name = 'Grand Elysium'), (select member-id from member where first_name = 'Ambros'));
