@@ -47,9 +47,8 @@ public class JdbcTimesheetDao implements TimesheetDao {
                 "ORDER BY timesheet_id;";
         try {
             SqlRowSet results = jdbcTemplate.queryForRowSet(sql, employeeId);
-            if (results.next()) {
-                Timesheet timesheet = mapRowToTimesheet(results);
-                timesheets.add(timesheet);
+            while (results.next()) {
+                timesheets.add(mapRowToTimesheet(results));
             }
         } catch (CannotGetJdbcConnectionException e) {
             throw new DaoException("Unable to connect to server or database", e);

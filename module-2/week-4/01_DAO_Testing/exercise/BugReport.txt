@@ -1,19 +1,19 @@
 Bug 1
 -----
-Test that demonstrates problem:
+Test that demonstrates problem: getTimesheetsByEmployeeId_with_valid_employee_id_returns_list_of_timesheets_for_employee
 
-Expected output:
+Expected output: 2
 
-Actual output:
+Actual output: 1
 
-How did you fix this bug?
+How did you fix this bug? changed from an if statement to a while loop
 
 
 Bug 2
 -----
 Test that demonstrates problem:
 
-Expected output:
+Expected output:-
 
 Actual output:
 
