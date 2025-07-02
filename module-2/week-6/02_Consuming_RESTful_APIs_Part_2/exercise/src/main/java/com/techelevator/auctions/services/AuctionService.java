@@ -5,6 +5,7 @@ import com.techelevator.util.BasicLogger;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientResponseException;
+import static org.springframework.http.MediaType.APPLICATION_JSON;
 
 public class AuctionService {
 
@@ -14,17 +15,58 @@ public class AuctionService {
 
     public Auction add(Auction newAuction) {
         // place code here
-        return null;
+        Auction returnedAuction = null;
+        try {
+            returnedAuction = restClient.post()
+                    .contentType(APPLICATION_JSON)
+                    .body(newAuction)
+                    .retrieve()
+                    .body(Auction.class);
+
+        } catch (RestClientResponseException e) {
+            BasicLogger.log(e.getStatusCode().value() + " : " + e.getStatusText());
+        } catch (ResourceAccessException e) {
+            BasicLogger.log(e.getMessage());
+        }
+        return returnedAuction;
     }
 
     public boolean update(Auction updatedAuction) {
         // place code here
-        return false;
+        boolean success = false;
+        try {
+            restClient.put()
+                    .uri("/" + updatedAuction.getId())
+                    .contentType(APPLICATION_JSON)
+                    .body(updatedAuction)
+                    .retrieve()
+                    .toBodilessEntity();
+
+            success = true;
+        } catch (RestClientResponseException e) {
+            BasicLogger.log(e.getStatusCode().value() + " : " + e.getStatusText());
+        } catch (ResourceAccessException e) {
+            BasicLogger.log(e.getMessage());
+        }
+        return success;
     }
 
     public boolean delete(int auctionId) {
         // place code here
-        return false;
+        boolean success = false;
+        try {
+            restClient.delete()
+                    .uri("/" + auctionId)
+                    .retrieve()
+                    .toBodilessEntity();
+
+            success = true;
+        } catch (RestClientResponseException e) {
+            BasicLogger.log(e.getStatusCode().value() + " : " + e.getStatusText());
+        } catch (ResourceAccessException e) {
+            BasicLogger.log(e.getMessage());
+        }
+        return success;
     }
 
     public Auction[] getAllAuctions() {
