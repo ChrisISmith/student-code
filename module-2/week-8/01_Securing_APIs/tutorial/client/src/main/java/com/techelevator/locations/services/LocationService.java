@@ -12,6 +12,12 @@ public class LocationService {
     private static final String API_BASE_URL = "http://localhost:8080/locations";
     private RestClient restClient = RestClient.create(API_BASE_URL);
 
+    this.restClient = RestClient.builder()
+            .baseUrl(API_BASE_URL)
+             .defaultHeader("Authorization", "Bearer " + authToken)
+             .build();
+
+
     private String authToken = null;
 
     public void setAuthToken(String authToken) {
@@ -23,6 +29,7 @@ public class LocationService {
         Location[] locations = null;
         try {
             locations = restClient.get()
+                    .header("Authorization", "Bearer " + authToken)
                     .retrieve()
                     .body(Location[].class);
 
@@ -38,6 +45,7 @@ public class LocationService {
         try {
             location = restClient.get()
                     .uri("/" + id)
+                    .header("Authorization", "Bearer " + authToken)
                     .retrieve()
                     .body(Location.class);
 
@@ -52,6 +60,7 @@ public class LocationService {
         Location returnedLocation = null;
         try {
             returnedLocation = restClient.post()
+                    .header("Authorization", "Bearer " + authToken)
                     .contentType(MediaType.APPLICATION_JSON)
                     .body(newLocation)
                     .retrieve()
@@ -69,6 +78,7 @@ public class LocationService {
         try {
             restClient.put()
                     .uri("/" + updatedLocation.getId())
+                    .header("Authorization", "Bearer " + authToken)
                     .contentType(MediaType.APPLICATION_JSON)
                     .body(updatedLocation)
                     .retrieve()
@@ -86,6 +96,7 @@ public class LocationService {
         try {
             restClient.delete()
                     .uri("/" + id)
+                    .header("Authorization", "Bearer " + authToken)
                     .retrieve()
                     .toBodilessEntity();
 
