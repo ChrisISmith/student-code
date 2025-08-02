@@ -8,6 +8,7 @@ import jakarta.validation.Valid;
 
 import com.techelevator.exception.DaoException;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.core.Authentication;
@@ -24,6 +25,8 @@ import org.springframework.web.server.ResponseStatusException;
  */
 @RestController
 @CrossOrigin
+@PreAuthorize("isAuthenticated()")
+
 public class AuthenticationController {
 
     private final TokenProvider tokenProvider;
@@ -37,6 +40,7 @@ public class AuthenticationController {
     }
 
     @RequestMapping(path = "/login", method = RequestMethod.POST)
+    @PreAuthorize("permitAll")
     public LoginResponseDto login(@Valid @RequestBody LoginDto loginDto) {
         try {
             UsernamePasswordAuthenticationToken authenticationToken =
@@ -59,6 +63,7 @@ public class AuthenticationController {
 
     @ResponseStatus(HttpStatus.CREATED)
     @RequestMapping(path = "/register", method = RequestMethod.POST)
+    @PreAuthorize("permitAll")
     public User register(@Valid @RequestBody RegisterUserDto newUser) {
 
         if(!newUser.isPasswordsMatch()){
