@@ -7,11 +7,13 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.CannotGetJdbcConnectionException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.rowset.SqlRowSet;
+import org.springframework.stereotype.Component;
 
 import javax.sql.DataSource;
 
 import java.util.ArrayList;
 import java.util.List;
+@Component
 public class JdbcProductDao implements ProductDao {
 
     private final JdbcTemplate jdbcTemplate;
@@ -112,13 +114,13 @@ public class JdbcProductDao implements ProductDao {
     @Override
     public Product createProduct(Product newProduct) {
         Product incertProduct;
-        String sql = "INSERT INTO customer (name, description, price, image_name) " +
+        String sql = "INSERT INTO products (name, description, price, image_name) " +
                 "VALUES (?,?,?,?) RETURNING product_id;";
         try {
-            int newCustomerId = jdbcTemplate.queryForObject(sql, int.class, newProduct.getName(),
+            int newProductId = jdbcTemplate.queryForObject(sql, int.class, newProduct.getName(),
                     newProduct.getDescription(), newProduct.getPrice(), newProduct.getImageName());
 
-            incertProduct = getProductById(newCustomerId);
+            incertProduct = getProductById(newProductId);
         } catch (CannotGetJdbcConnectionException e) {
             throw new DaoException("Unable to connect to server or database", e);
         } catch (DataIntegrityViolationException e) {
@@ -130,7 +132,7 @@ public class JdbcProductDao implements ProductDao {
     @Override
     public Product updateProduct(Product updatedProduct) {
         Product updateToProduct = null;
-        String sql = "UPDATE product SET name = ?, description = ?, price = ?, image_name = ? " +
+        String sql = "UPDATE products SET name = ?, description = ?, price = ?, image_name = ? " +
                 "Where product_id = ?;";
         try {
             int numberOfRows = jdbcTemplate.update(sql, updatedProduct.getName(), updatedProduct.getDescription(),
@@ -148,22 +150,6 @@ public class JdbcProductDao implements ProductDao {
         }
         return updateToProduct;
 
-    }
-
-    @Override
-    public int deleteProductById(int productId) {
-        int numberOfRows = 0;
-        String sql1 = "DELETE FROM line_item WHERE product_id = ?;";
-        String sql2 = "DELETE FROM product WHERE product_id = ?;";
-        try {
-            jdbcTemplate.update(sql1, productId);
-            numberOfRows = jdbcTemplate.update(sql2, productId);
-        } catch (CannotGetJdbcConnectionException e) {
-            throw new DaoException("Unable to connect to server or database", e);
-        } catch (DataIntegrityViolationException e) {
-            throw new DaoException("Data integrity violation", e);
-        }
-        return numberOfRows;
     }
 
     private Product mapRowToProduct(SqlRowSet rowSet) {        Product product = new Product();

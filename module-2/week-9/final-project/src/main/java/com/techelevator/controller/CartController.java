@@ -11,12 +11,20 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@RequestMapping("/carts_items")
+
 @RestController
 @PreAuthorize("isAuthenticated()")
 public class CartController {
 
+    private final CartItemDao cartItemDao;
 
+    public CartController(CartItemDao cartItemDao) {
+        this.cartItemDao = cartItemDao;
+    }
 
+    @RequestMapping("/carts/{cartId}/carts_items")
+    public List<CartItem> getItemsInCart(@PathVariable int userId) {
+        return cartItemDao.getCartItemsByUserId(userId);
+    }
 
 }

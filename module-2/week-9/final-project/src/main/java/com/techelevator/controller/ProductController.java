@@ -26,20 +26,18 @@ public class ProductController {
 
     @GetMapping()
     @PreAuthorize("permitAll")
-    public List<Product> getProducts(){
-        return productDao.getProducts();
-    }
-
-    @GetMapping("/{name}")
-    @PreAuthorize("permitAll")
-    public List<Product> getProductsByName(String name) {
-        return productDao.getProductsByName(name,true);
-    }
-
-    @GetMapping("/{procuct_sku}")
-    @PreAuthorize("permitAll")
-    public List<Product> getProductByProductSku(String productSku) {
-        return productDao.getProductsByName(productSku,true);
+    public List<Product> getProducts(@RequestParam(required = false) String name,
+                                     @RequestParam(required = false) String productSku){
+        if (emptyString(name) && emptyString(productSku)) {
+            return productDao.getProducts();
+        }
+        if (emptyString(name)) {
+            return productDao.getProductsByProductSku(productSku,true);
+        }
+        if (emptyString(productSku)) {
+            return productDao.getProductsByName(name, true);
+        }
+        else return null;
     }
 
 
@@ -47,5 +45,10 @@ public class ProductController {
     @PreAuthorize("permitAll")
     public Product getProductById(int productId) {
         return productDao.getProductById(productId);
+    }
+
+    static private boolean emptyString(String s) {
+        // Check if a string is null or empty
+        return (s == null || s.trim().length() == 0);
     }
 }

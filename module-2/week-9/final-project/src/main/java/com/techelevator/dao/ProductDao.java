@@ -62,12 +62,5 @@ public interface ProductDao {
      */
     Product updateProduct(Product updatedProduct);
 
-    /**
-     * Remove a product from the datastore.
-     *
-     * @param productId The id of the product to remove. If the id doesn't exist, no error will occur.
-     * @return The number of rows deleted.
-     */
-    int deleteProductById(int productId);
 
 }

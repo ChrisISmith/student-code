@@ -1,5 +1,7 @@
 package com.techelevator.model;
 
+import jakarta.validation.constraints.NotBlank;
+
 /**
  * LoginDto is a class used to hold the user login information that's sent from the
  * client to the server for the login endpoint.
@@ -9,7 +11,9 @@ package com.techelevator.model;
  */
 public class LoginDto {
 
+    @NotBlank
    private String username;
+    @NotBlank
    private String password;
 
    public String getUsername() {

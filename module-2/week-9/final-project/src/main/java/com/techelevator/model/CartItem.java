@@ -1,17 +1,45 @@
 package com.techelevator.model;
 
+import jakarta.validation.constraints.NotEmpty;
+
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
 public class CartItem {
     private int cartItemId;
+    @NotEmpty
     private int userId;
-    private int productId;
-    private int productTotal;
-    private String createdBy;
-    private List<String> collaborators;
+    @NotEmpty
+    private String productName;
+    @NotEmpty
+    private BigDecimal productPrice;
+    @NotEmpty
+    private int quantity;
 
+    public String getProductName() {
+        return productName;
+    }
+
+    public void setProductName(String productName) {
+        this.productName = productName;
+    }
+
+    public BigDecimal getProductPrice() {
+        return productPrice;
+    }
+
+    public void setProductPrice(BigDecimal productPrice) {
+        this.productPrice = productPrice;
+    }
+
+    public int getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
+    }
 
     public int getCartItemId() {
         return cartItemId;
@@ -29,61 +57,29 @@ public class CartItem {
         this.userId = userId;
     }
 
-    public int getProductId() {
-        return productId;
-    }
 
-    public void setProductId(int productId) {
-        this.productId = productId;
-    }
 
     public int getProductTotal() {
-        return productTotal;
+        return quantity;
     }
 
     public void setProductTotal(int productTotal) {
-        this.productTotal = productTotal;
+        this.quantity = productTotal;
     }
 
-    public void setCreatedBy(String createdBy) {
-        this.createdBy = createdBy;
-    }
 
-    public String getCreatedBy() {
-        return this.createdBy;
-    }
 
-    public List<String> getCollaborators() {
-        return this.collaborators;
-    }
-
-    public void setCollaborators(List<String> collaborators) {
-        if (collaborators == null) {
-            this.collaborators = new ArrayList<String>();
-        } else {
-            this.collaborators = collaborators;
-        }
-    }
 
     public CartItem() {
     }
 
-    public CartItem(int cartItemId, int userId, int productId, int productTotal, String createdBy, List<String> collaborators) {
+    public CartItem(int cartItemId, int userId, String productName, BigDecimal productPrice, int quantity) {
         this.cartItemId = cartItemId;
         this.userId = userId;
-        this.productId = productId;
-        this.productTotal = productTotal;
-        this.createdBy = createdBy;
-        setCollaborators(collaborators);
-    }
+        this.productName = productName;
+        this.productPrice = productPrice;
+        this.quantity = quantity;
 
-    @Override
-    public String toString() {
-        return "Cart Item{" +
-                "id-" + cartItemId +
-                ", product='" + productId + '\'' +
-                '}';
     }
-
 
 }

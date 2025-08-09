@@ -9,7 +9,6 @@ import com.techelevator.model.CartItem;
 import com.techelevator.model.Cart;
 import com.techelevator.model.User;
 import com.techelevator.model.Product;
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -26,67 +25,96 @@ public class CartItemController {
 
 
     private CartItemDao cartItemDao;
+    private UserDao userDao;
 
-    public CartItemController(CartItemDao dao) {
-        this.cartItemDao = dao;
+
+    public CartItemController(CartItemDao cartItemDao, UserDao userDao) {
+        this.cartItemDao = cartItemDao;
+        this.userDao = userDao;
     }
 
-
-    @GetMapping("/{user_id}")
+    @GetMapping()
     @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
-    public CartItem getCartItemsByUserId(@PathVariable int userId, Principal principal) {
-        CartItem result = cartItemDao.getCartItemsByUserId(userId);
-        if (result == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "CartItem not found");
-        }
-        String username = principal.getName();
-        if (!result.getCreatedBy().equals(username) && !result.getCollaborators().contains(username)) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Not authorized to view this Todo");
-        }
+    public List<CartItem> getCartItems(){
+        return cartItemDao.getCartItems();
+    }
 
-        return result;
+    @GetMapping("/{userId}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
+    public List<CartItem> getCartItemsByUserId(@PathVariable int userId) {
+        return cartItemDao.getCartItemsByUserId(userId);
+    }
+
+    @GetMapping("/{cartItemId}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
+    public CartItem getCartItemByCartItemId(@PathVariable int cartItemId) {
+        CartItem cartItem = cartItemDao.getCartItemByCartItemId(cartItemId);
+        if (cartItem == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "CartItem w/ id, " + cartItemId +", does not exist");
+        }
+        return cartItem;
     }
 
     @PostMapping()
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
     public CartItem createCartItem(@Valid @RequestBody CartItem newCartItem, Principal principal) {
-        newCartItem.setCreatedBy(principal.getName());
-        return cartItemDao.createCartItem(newCartItem);
+        String usernameOfLoggedInUser = principal.getName();
+        int loggedInUserId = userDao.getUserByUsername(usernameOfLoggedInUser).getId();
+        newCartItem.setUserId(loggedInUserId); // set the userId to be the logged-in user's  userId
+
+
+        CartItem createdCartItem = cartItemDao.createCartItem(newCartItem);
+        auditLog("create cartItem", createdCartItem.getCartItemId(), principal.getName());
+
+        return createdCartItem;
     }
 
-    @PutMapping("/{cart_item_id}")
+    @PutMapping("/{cartItemId}")
     @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
-    public CartItem updateCartItem(@RequestBody CartItem newCartItem, @PathVariable int cartItemId, @PathVariable int userId, Principal principal) {
-        if (newCartItem.getUserId() != userId) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You are not permitted to update this.");
-        }
-
-        String username = principal.getName();
-
-        CartItem existingCartItem = cartItemDao.getCartItemById(userId);
-        if (existingCartItem == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Cart item not found.");
-        }
-        boolean hasAccess = existingCartItem.getCreatedBy().equalsIgnoreCase(username) ||
-                existingCartItem.getCollaborators().stream()
-                        .anyMatch(collab -> collab.equalsIgnoreCase(username));
-        if (!hasAccess) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You do not have access to update this todo");
-        }
+    public CartItem updateCartItem(@Valid @PathVariable int cartItemId, @RequestBody CartItem updatedCartItem, Principal principal) {
+        updatedCartItem.setCartItemId(cartItemId);
         try {
-            CartItem updatedCartItem = cartItemDao.updateCartItem(newCartItem);
-            return updatedCartItem;
+            CartItem storedCartItem = cartItemDao.getItemByUserId(updatedCartItem.getCartItemId());
+            String usernameOfLoggedInUser = principal.getName();
+            int userIdOfLoggedInUser = userDao.getUserByUsername(usernameOfLoggedInUser).getId();
+            if (userIdOfLoggedInUser != storedCartItem.getUserId()) {
+                throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You are not permitted to update a CartItem created by another user.");
+            }
+
+            return cartItemDao.updateCartItem(updatedCartItem);
         } catch (DaoException e) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Error updating todo", e);
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "CartItem with id, " + cartItemId + ", was not found");
         }
     }
 
-    @RequestMapping()
+    @DeleteMapping("/{cartItemId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
-    public void deleteCart(@PathVariable int cartId) {
-        cartItemDao.deleteCart(cartId);
+    public void removeCartItem(@Valid @PathVariable int cartItemId, Principal principal) {
+        try {
+            CartItem storedCartItem = cartItemDao.getCartItemByCartItemId(cartItemId);
+            String usernameOfLoggedInUser = principal.getName();
+            int userIdOfLoggedInUser = userDao.getUserByUsername(usernameOfLoggedInUser).getId();
+            if (userIdOfLoggedInUser != storedCartItem.getUserId()) {
+                throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You are not permitted to update a CartItem created by another user.");
+            }
+            cartItemDao.removeCartItem(cartItemId);
+        } catch (DaoException e) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "CartItem with id, " + cartItemId + ", was not found");
+        }
+
+
+    }
+
+    static private boolean emptyString(String s) {
+        // Check if a string is null or empty
+        return (s == null || s.trim().length() == 0);
+    }
+
+    private void auditLog(String operation, int cartItem, String username) {
+        System.out.println(
+                "User: " + username + " performed the operation: " + operation + "on carItem: " + cartItem);
     }
 
 }
