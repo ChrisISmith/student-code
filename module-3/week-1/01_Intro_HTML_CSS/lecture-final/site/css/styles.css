@@ -1,0 +1,13 @@
+ /* <selector> {
+      <rules>
+    } */
+
+ h1,
+ h2,
+ h3 {
+   color: blue;
+   background-color: orange;
+   font-size: 25px;
+   font-weight: 400;
+   font-family: Arial, Helvetica, sans-serif;
+ }
