@@ -3,8 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dresden Files Super Fans</title>
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+    <header>
+        <h1>Dresden Files Super Fans</h1>
+        <nav>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="info.html">Super Fans</a></li>
+            </ul>
+          </nav>
+    </header>
+    <main>
+        <h1>Join the Super Fans</h1>
+        <p>Tell us about yourself in the form below</p>
+        <form action="http://example.com/" method="POST">
     
-</body>
-</html>
+          <label for="name">Name:</label>
+          <input type="text" id="name" name="name" required/>
+          <div>&nbsp;</div>
+    
+          <label for="email">Email Address:</label>
+          <input type="email" id="email" name="email" required/>
+          <div>&nbsp;</div>
+    
+          <label for="date-of-birth">Date of birth:</label>
+          <input type="date" id="date-of-birth" name="date-of-birth" required/>
+          <div>&nbsp;</div>
+
+          <label for="favorite-color">Favorite color:</label>
+          <input type="color" id="favorite-color" name="favorite-color" />
+          <div>&nbsp;</div>
+
+          <label for="lucky-number">Lucky number:</label>
+          <input type="number" id="lucky-number" name="lucky-number" required/>
+          <div>&nbsp;</div>
+    
+          <input type="checkbox" id="confirmation" name="confirmation" required/>
+          <label for="confirmation">I confirm the information is correct:</label>:</label>
+          <div>&nbsp;</div>
+          
+          <input type="submit" value="Submit" />
+    
+        </form>
+    </main>
+</body>    

@@ -19,3 +19,78 @@ ul {
   margin: 0;
   padding: 0;
 }
+
+aside {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  width: 200px;
+  border-right-color: rgba(0, 173, 238, 0.4);
+  border-right-style: solid;
+  border-right-width: 1px;
+ 
+}
+
+aside>img {
+  width: 120px;
+  margin: 10px auto;
+}
+
+body>main {
+  margin-left: 200px;
+  padding: 0 20px;
+}
+
+body>aside>nav>ul>li {
+  width: 70%;
+  text-align: center;
+  border-bottom-color: rgba(0, 173, 238, 0.4);
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  text-transform: uppercase;
+  margin: auto;
+  list-style: none;
+  padding: 10px 0;
+}
+
+body>aside>nav>ul>li>a {
+  font-weight: bold;
+  text-decoration: none;
+  color: #00ADEE;
+}
+
+body>aside>nav>ul>li:first-child>a {
+  text-decoration: underline;
+}
+
+body>main>header>img {
+  height: 100px;
+  padding-bottom: 20px;
+}
+
+body>main>div>img {
+  width: 100%;
+}
+
+body>main>section>div {
+  display: inline-block;
+  width: 33%;
+  padding: 5px;
+}
+
+body>main>section>div>h2 {
+color: #8CC36F;
+}
+
+body>main>section>div>h2>i {
+  padding-right: 5px;
+  }
+
+body>main>Section>div#our-work, #what-we-do {
+  border-right-color: rgba(170, 239, 135, 0.8);
+  border-right-style: solid;
+  border-right-width: 1px;
+}
+
+
