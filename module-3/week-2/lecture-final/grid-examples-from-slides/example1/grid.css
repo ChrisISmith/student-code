@@ -1,0 +1,13 @@
+section {
+    display: grid;
+}
+
+/* put border around grid items so that we can see how they appear on the page */
+section > * { 
+    border: 1px solid black;
+}
+
+p, ul {
+    margin: 0;
+    padding: 0;
+}

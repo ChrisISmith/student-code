@@ -1,0 +1,32 @@
+
+main {
+    margin-bottom: 20px;
+    display: flex;
+    border: 1px solid black;
+    height: 200px;
+    align-items: center;
+    align-content: center; 
+    /*if there is extra height in the container, wrapped items will align within the container according to this property */
+}
+
+main:nth-child(1) {
+    flex-wrap: nowrap;
+}
+
+main:nth-child(2) {
+    flex-wrap: wrap;
+}
+
+
+section:nth-child(1) {
+    background: red;
+}
+section:nth-child(2) {
+    background: plum;
+}
+section:nth-child(3) {
+    background: orange;
+}
+section:nth-child(4) {
+    background: green;
+}
