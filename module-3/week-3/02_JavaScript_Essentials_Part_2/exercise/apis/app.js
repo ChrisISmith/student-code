@@ -1,10 +1,16 @@
+import axios from 'axios';
 
 /**
  * Get all books from the API
  * @returns {Promise} A promise that resolves with an array of book objects
  */
 function getBooks() {
-
+    return axios.get('https://teapi.netlify.app/api/books/')
+        .then(response => response.data)
+        .catch(error => {
+            console.error('Error fetching books:', error);
+            throw error;
+        });
 }
 
 /**
@@ -13,7 +19,12 @@ function getBooks() {
  * @returns {Promise} A promise that resolves with the book object
  */
 function getBookById(id) {
-
+    return axios.get(`https://teapi.netlify.app/api/books/${id}`)
+        .then(response => response.data)
+        .catch(error => {
+            console.error('Error fetching movie:', error);
+            throw error;
+        });
 }
 
 /**
@@ -21,7 +32,12 @@ function getBookById(id) {
  * @returns {Promise} A promise that resolves with an array of movie objects
  */
 function getMovies() {
-
+    return axios.get('https://teapi.netlify.app/api/movies')
+    .then(response => response.data)
+    .catch(error => {
+        console.error('Error fetching books:', error);
+        throw error;
+    });
 }
 
 /**
@@ -30,7 +46,12 @@ function getMovies() {
  * @returns {Promise} A promise that resolves with the movie object
  */
 function getMovieById(id) {
-
+    return axios.get(`https://teapi.netlify.app/api/movies/${id}`)
+        .then(response => response.data)
+        .catch(error => {
+            console.error('Error fetching movie:', error);
+            throw error;
+        });
 }
 
 

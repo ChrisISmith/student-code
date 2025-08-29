@@ -21,7 +21,12 @@ function sumNumbers(x, y) {
       sumAny(1 + true) → NaN
 */
 function sumAny(x = 0, y = 0) {
-
+const numX = Number.parseFloat(x);
+const numY = Number.parseFloat(y);
+if(isNaN(numX) || isNaN(numY)){
+return NaN;
+}
+return numX + numY;
 }
 
 /* Exercise 2 - createPet
@@ -44,7 +49,13 @@ function sumAny(x = 0, y = 0) {
           }
 */
 function createPet(type, name, age, description) {
-
+return {
+  type: type.trim().toLowerCase(),
+  name: name.trim(),
+  age: age,
+  isSenior: age >= 10,
+  description: description.trim(),
+};
 }
 
 /* Exercise 3 - isTeen
@@ -56,7 +67,10 @@ function createPet(type, name, age, description) {
       isTeen(15) → true
 */
 function isTeen(number) {
-
+if (number >= 13 && number <= 19) {
+  return true;
+}
+return false
 }
 
 /* Exercise 4 - formatAddress
@@ -79,7 +93,9 @@ function isTeen(number) {
         '526 Market St\nPhiladelphia, PA 19106'
 */
 function formatAddress(address) {
-
+const {streetNumber, streetName, streetType, city, state, zip} = address;
+const formatAddress = `${streetNumber} ${streetName} ${streetType}\n${city}, ${state} ${zip}`;
+return formatAddress;
 }
 
 /* Exercise 5 - average
@@ -93,7 +109,12 @@ function formatAddress(address) {
       average([]) → '0.00'
 */
 function average(numberArray) {
-
+if (numberArray.length === 0) {
+  return '0.00';
+}
+const total = numberArray.reduce((sum,num) => sum +num, 0);
+const avg = total / numberArray.length;
+return avg.toFixed(2);
 }
 
 /* Exercise 6 - getItemNumber
@@ -113,7 +134,19 @@ function average(numberArray) {
       getItemNumber('1234567890') → '1234567890'
 */
 function getItemNumber(productCode) {
-
+if (productCode.startsWith('0')) {
+  return productCode.slice(-8);
+}
+const xidIndex = productCode.indexOf('XID');
+if (xidIndex !== -1) {
+  const itemNumberStart = xidIndex + 'XID'.length;
+  const endIndex = productCode.indexOf('-', itemNumberStart);
+  if(endIndex === -1) {
+    return productCode.slice(itemNumberStart);
+  }  
+  return productCode.slice(itemNumberStart, endIndex);
+}
+return productCode.slice(0, 10);
 }
 
 /* Exercise 7 - getItemStyle
@@ -129,6 +162,17 @@ function getItemNumber(productCode) {
       getItemStyle('1234567890-A2') → ''
 */
 function getItemStyle(productCode) {
+  const styleMarker = productCode.lastIndexOf('-');
+if (styleMarker === -1) {
+  return '';
+}
+const styleCode = productCode.slice(styleMarker + 1);
+  
+if (/^\d{3,4}$/.test(styleCode)) {
+  return styleCode;
+} else {
+  return '';
+}
 
 }
 
@@ -146,6 +190,19 @@ function getItemStyle(productCode) {
       console.log(array1); // [2, 4]
 */
 function extractOdds(values) {
+  const oddNumbers = [];
+  let i = 0;
+  while (i <values.length) {
+    const current = values[i];
+    if(current % 2 !== 0){
+      oddNumbers.push(current);
+      values.splice(i, 1);
+    } else {
+    i++;
+    }
+  }
+  console.log(oddNumbers)
+  return oddNumbers;
 
 }
 
@@ -164,7 +221,25 @@ function extractOdds(values) {
       matchingStrand('zattag') → null
 */
 function matchingStrand(dnaStrand = '') {
+  const basePairs = {
+    'A': 'T',
+    'T': 'A',
+    'C': 'G',
+    'G': 'C'
+  };
 
+  let complementaryStrand = [];
+
+  for (let base of dnaStrand) {
+    const upperBase = base.toUpperCase();
+    if (basePairs.hasOwnProperty(upperBase)) {
+      complementaryStrand.push(basePairs[upperBase]);
+    } else {
+      return null;
+    }
+  }
+  console.log(complementaryStrand.join(''));
+  return complementaryStrand.join('');
 }
 
 /* Exercise 10 - catsAndDogs
@@ -194,7 +269,24 @@ function matchingStrand(dnaStrand = '') {
       }
 */
 function catsAndDogs(petArray = []) {
+  let catCount = 0;
+  let dogCount = 0;
+  let otherCount = 0;
 
+  for (const pet of petArray) {
+    if (pet.type === 'cat') {
+      catCount++;
+    }else if (pet.type === 'dog') {
+      dogCount++;
+    }else {
+      otherCount++;
+    }
+  }
+  return {
+    catCount,
+    dogCount,
+    otherCount
+  };
 }
 
 /* Exercise 11 - sumAll
@@ -211,7 +303,21 @@ function catsAndDogs(petArray = []) {
       sumAll() → 0
 */
 function sumAll(...numbers) {
-
+  if (numbers.length === 0) {  // if the string is empty return zero
+    return 0;
+  }
+  let sum = 0;
+  for (const num of numbers){    // check the input item by item 
+    const parsedNum = Number(num);
+    if (typeof num === 'string' && num.trim() !== '') {  // if its a number and not something else 
+      if(isFinite(parsedNum)) {  // if its a negative number add it to the total 
+        sum += parsedNum;
+      }
+    }else if (typeof num === 'number' && isFinite(num)) {  //add positive numbers to the total 
+      sum += num;
+    }
+  }
+  return sum;  //return the total 
 }
 
 /* Exercise 12 - sumDigits
@@ -225,8 +331,14 @@ function sumAll(...numbers) {
       sumDigits(-111) → -3
       sumDigits() → 0
 */
-function sumDigits(number = 0) {
+function sumDigits(number) {
+  if (number === undefined) {   // if undefined return zero
+    return 0;
+  }
+const digits = Math.abs(number).toString().split('');  // convert to an array of gigits
+const sum = digits.reduce((total, digit) => total + parseInt(digit), 0);  // reduce the array to a sum of the digits
 
+return number < 0 ? -sum : sum; // if the original was negative return a negative 
 }
 
 // do not modify the following line

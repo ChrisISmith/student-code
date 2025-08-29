@@ -1,5 +1,7 @@
 import readlineSync from 'readline-sync';
+import { TaskManager } from './taskManager.js';
 
+const taskManager = new TaskManager();
 const MAIN_MENU_OPTIONS = [ 'View Tasks', 'Add Task', 'Mark Task Done', 'Delete Task' ];
 const LINE_SEPARATOR = '--------------------';
 
@@ -17,10 +19,9 @@ do {
       console.log(LINE_SEPARATOR);
       console.log("ID [Done?] Task Name");
       console.log(LINE_SEPARATOR);
-      for (let i = 0; i < tasks.length; i++) {
-        const task = tasks[i];
+      tasks.forEach(task => {
         console.log(`${task.id} [${task.done ? '✓' : ' '}] ${task.taskName}`);
-      }
+      });
       break;
     case 'Add Task':
       const taskName = readlineSync.question('Enter task name: ');
