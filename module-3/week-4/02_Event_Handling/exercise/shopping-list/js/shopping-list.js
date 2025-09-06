@@ -36,3 +36,52 @@ function displayGroceries() {
     ul.appendChild(li);
   });
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+  setPageTitle();
+  displayGroceries();
+
+  // attach event handlers
+  document.querySelector('li').addEventListener('click', () => {
+    // Check if the item already has the 'completed' class
+    if (!li.classList.contains('completed')) {
+      // Add the 'completed' class to the list item
+      li.classList.add('completed');
+      // update the check circle
+      checkCircle.classList.remove('far');
+      checkCircle.classList.add('fas');    };
+  });
+
+  document.querySelector('li').addEventListener('dblclick', () => {
+    // Check if the item already has the 'completed' class
+    if (li.classList.contains('completed')) {
+      // Add the 'completed' class to the list item
+      li.classList.remove('completed');
+      // update the check circle
+      checkCircle.classList.remove('fas');
+      checkCircle.classList.add('far');
+    };
+  });
+
+  document.querySelector('#toggleAll').addEventListener('click', () => {
+    const listItems = document.querySelectorAll('ul li');
+    if (allItemsIncomplete) {
+      listItems.forEach((li) => {
+        const checkCircle = li.querySelector('i');
+        li.classList.add('completed');
+        checkCircle.classList.remove('far');
+        checkCircle.classList.add('fas');
+      });
+    } else {
+      listItems.forEach((li) => {
+        li.classList.remove('completed');
+        checkCircle.classList.remove('fas');
+        checkCircle.classList.add('far');
+      });
+    }
+    allItemsIncomplete = !allItemsIncomplete;
+    document.querySelector('#toggleAll').textContent = allItemsIncomplete ? 'Mark All Complete' : 'Mark All Incomplete';
+  });
+
+
+});
