@@ -2,3 +2,153 @@
     style.css - this stylesheet is linked from index.html to apply styles to the products home page.
     Add all of your custom styles here.
 */
+* {
+    font-family: sans-serif;
+  }
+  
+  body {
+    margin: 0px;
+    margin-top: 132px;
+    padding: 5px;
+    border: solid black 2px;
+    width: 100vw;
+    
+  }
+
+  footer {
+    background-color: white;
+    position: fixed;
+    width: 100vw;
+    bottom: 0;
+    margin: 0;
+    padding: 5px;
+    border: solid black 1px;
+  }
+  
+  h1 {
+    display: grid;
+    margin: 0;
+    padding: 0;
+  }
+
+  header > h1 > img {
+    justify-self: center;
+  }
+
+  header {
+    position: fixed;
+    width: 100vw;
+    background: white; 
+    border: solid black 2px;
+    top: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav {
+    width: 100vw;
+    padding: 0;
+    border-top: solid black 1px;
+  
+  }
+
+ nav > #nav-bar {
+  display: flex;
+  padding: 0;
+  justify-content: space-between;
+ }
+
+  #nav-bar  > li {
+    list-style-type: none;
+  display: inline;
+  padding 5px;
+  margin: 5px;
+  flex-grow: 1
+  }
+
+
+  #nav-cart, #new-cart-long, #new-cart-short {
+    flex-basis: 100%;
+  }
+
+  #nav-cart {
+    margin-left: auto;
+  }
+
+  #logout {
+    margin-left: auto;
+  }
+
+  main {
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    top: 133px;
+  }
+ 
+h2 {
+  flex: 1;
+  margin:0;
+}
+
+  #search {
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  article {
+    border: solid black 2px;
+    margin: 10px;
+    padding: 5px;
+    display: grid;
+    flex: 0 0 350px;
+    flex-direction: column;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+    "sku price"
+    "name name"
+    "image image"
+    ". cart";
+  }
+
+  .sku {
+    grid-area: sku;
+  }
+
+  .price {
+    grid-area: price;
+    justify-self: right;
+  }  
+
+  .name {
+    grid-area: name;
+  }
+
+  .image {
+    grid-area: image;
+    justify-self: center;
+  }
+
+  .cart {
+    grid-area: cart;
+    justify-self: right;
+  }
+
+  #product-cards {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  @media screen and (max-width: 536px) {
+    #new-cart-long {
+      display: none;
+    }
+    
+  }
+
+  @media screen and (min-width: 536px) {
+    #new-cart-short {
+      display: none;
+    }
+    
+  }

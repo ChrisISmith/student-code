@@ -11,13 +11,42 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css" />
     <!-- Scripts -->
     <script src="script/productService.js"></script>
-    <script src="script/app.js"></script>
+    <!--<script src="script/app.js"></script>-->
   </head>
+
   <body>
+
+    <header>
+      <h1><img src="img/logo_400x70.png"></h1>
+  
+      <nav>
+          <ul id="nav-bar">
+              <li id="home"><a href="#">Home</a></li>
+              <li id="nav-cart"><a href="#">Cart</a></li>
+              <li id="new-cart-long"></li>
+              <li id="new-cart-short"></li>
+              <li id="logout"><a href="#">Logout</a></li>
+          </ul>
+      </nav>
+
+    </header>  
+
     <div id="app">
       <main>
+        <h2>Products</h2>
+
+        <section id="search">
+          <form class="search-box">
+            <div class="search-item">
+              <label for="product-search"></label>
+              <input type="text" class="search-control" id="search-product" placeholder="Search">
+            </div>
+          </form>
+        </section>
+        <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Porro officia ex aspernatur dignissimos nulla dolore rerum eveniet dicta! Molestiae iure sed quas! Harum, fugiat aliquam repellendus eius non vel unde.</p>
+
         <section id="product-cards">
-          <article class="product-card">
+        <!--  <article class="product-card">
             <div class="sku">SKU-001</div>
             <div class="price">$1.99</div>
             <div class="product-name action" data-id="1">A super product</div>
@@ -60,9 +89,12 @@
             <div class="cart">
               <i class="fa-solid fa-cart-plus icon action" title="Add item to cart"></i>
             </div>
-          </article>
+          </article>-->
         </section>
       </main>
+      <footer>&copy; 2022 All rights reserved</footer>
     </div>
+    <script src="script/app.js"></script>
   </body>
+
 </html>
