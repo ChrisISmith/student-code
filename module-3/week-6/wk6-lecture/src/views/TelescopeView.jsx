@@ -8,10 +8,19 @@ export default function TelescopeView() {
     const [ surveyedItems, setSurveyedItems] = useState(0);
 
     // TODO: Implement the use effect to run the function getCelestialBodyData
-
+    useEffect(
+        () => { getCelestialBodyData(); }
+        , []
+    )
 
     // TODO: Use the CelestialBodyService to populate the celestialBodies state variable
-
+    function getCelestialBodyData() {
+        CelestialBodyService.getCelestialObjects().then(
+            (response) => {
+                setCelestialBodies(response.data);
+            }
+        )
+    }
 
     function handleSurveyItems(surveyCount) {
         setSurveyedItems( surveyedItems + surveyCount );
@@ -19,6 +28,10 @@ export default function TelescopeView() {
 
     return (
         <>
+
+
+
+        
         <section>
             <p>Total Items Detected: {celestialBodies.length}</p>
             <p>Total Items Surveyed: {surveyedItems} </p>
@@ -28,7 +41,11 @@ export default function TelescopeView() {
         {/* TODO: Make one CelestialBody component per object in the celestialBodies array */}
         <section>
             {
-
+                celestialBodies.map(
+                    (getCelestialObject) => (
+                        <CelestialBody key={getCelestialObject.id} CelestialBody={celestialObject} onSurvey={handleSurveyItems}></CelestialBody>
+                    )
+                )
             }
         </section>
 

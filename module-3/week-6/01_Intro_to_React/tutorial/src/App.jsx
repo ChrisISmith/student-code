@@ -1,10 +1,12 @@
+import AppHeader from './components/AppHeader/AppHeader';
+import QuoteView from './views/QuoteView/QuoteView';
+
 export default function App() {
 
   return (
     <div id="quote-app">
-      <header>
-        <h1>Random Quote Generator</h1>
-      </header>
+      <AppHeader />
+      <QuoteView />
     </div>
   );
 }

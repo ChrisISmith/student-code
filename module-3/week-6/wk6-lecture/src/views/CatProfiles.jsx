@@ -18,7 +18,15 @@ export default function CatProfiles() {
             {/* TODO: loop through the cats array and make a div for each cat */}
             {/* TODO: assign the right class attribute to the div and photo. */}
             {
-                    
+                    cats.map(
+                        (cat) => (
+                            <div key={cat.id} className={styles.card}>
+                                <h3>{cat.name}</h3>
+                                <p>{cat.weight} lbs</p>
+                                <img className={styles.photo} src={cat.photo}></img>
+                            </div>
+                        )
+                    )
             }
         </>
     )
