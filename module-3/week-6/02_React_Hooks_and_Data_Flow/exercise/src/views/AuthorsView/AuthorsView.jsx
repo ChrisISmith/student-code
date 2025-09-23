@@ -1,12 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import styles from './AuthorsView.module.css';
-import BookService from '../services/BookService';
-import AuthorCard from '../components/AuthorCard/AuthorCard';
+import BookService from '../../services/BookService';
+import AuthorCard from '../component/AuthorCard/AuthorCard';
+import { useState } from 'react';
+import { useEffect } from 'react';
 
 export default function AuthorsView() {
 
   // state to hold the Authors list
-  const [authors, setAthors] = useState([]);
+  const [authors, setAuthors] = useState([]);
 
   // Loadin state
   const [loading, setLoading] = useState(true);

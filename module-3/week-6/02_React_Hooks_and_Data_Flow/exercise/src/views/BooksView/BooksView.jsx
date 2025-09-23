@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import styles from './BooksView.module.css';
-import BookCard from '../components/BookCard/BookCard'; 
-import BookService from '../services/BookService';
+//import BookCard from '../../component/BookCard/BookCard'; 
+import BookService from '../../services/BookService';
 
 export default function BooksView() {
   // State to hold list of books
@@ -39,21 +39,16 @@ export default function BooksView() {
 
   return (
     <>
-      {loading ? (
-        <p>Loading...</p>
-      ) : (
-        <>
           <p className={styles.totalCounter}>Total Books: {books.length}</p>
           <p className={styles.likeCounter}>Liked Books: </p>
           <div className={styles.bookList}>
             {
               books.map((book) => (
-                <BookCard Key={book.id} book={book} />
+                <BookCard Key={books.id} book={book} />
               ))
             }
           </div>
-        </>
-      )}
+
     </>
   );
 }

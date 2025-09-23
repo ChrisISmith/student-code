@@ -1,6 +1,7 @@
 import React from 'react';
 import MovieService from '../../services/MovieService';
 import styles from'./moviesView.module.css';
+import {useState} from 'react';
 
 export default function MoviesView() {
 
@@ -26,7 +27,7 @@ export default function MoviesView() {
 
       <div className={styles.movieContainer}>
         
-            <table className={styles['table-full']}>
+            <table className={styles.tableFull}>
               <thead>
                 <tr>
                   <th>Title</th>
@@ -39,14 +40,14 @@ export default function MoviesView() {
               <tbody>
                 {movies.map((movie) => (
                   <tr key={movie.movieId}>
-                    <td className={styles['movie-title']}>{movie.title}</td>
+                    <td className={styles.movieTitle}>{movie.title}</td>
                     <td>{movie.releaseDate}</td>
                     <td>{movie.rating}</td>
                     <td>{movie.director}</td>
                     <td>
-                      <button className={styles['like-button']}
+                      <button className={styles.likeButton}
                       onClick={() => toggleLikeStatus(movie.movieId)}>
-                      {movie.userLiked ? 'Unlike' : 'Like'}
+                      {movie.userLiked ? 'Like' : 'Unlike'}
                       </button>
                     </td>
                   </tr>
