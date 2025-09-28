@@ -8,6 +8,12 @@ export default function AddReservation({ onSubmit }) {
   function handleReservationSubmit(event) {
     event.preventDefault();
 
+    /**
+     * {
+     * hotelId
+     * fullName
+     * }     * 
+     */
     ReservationService.createReservation(reservation)
       .then(() => {
         alert('Reservation created successfully!');

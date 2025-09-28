@@ -1,7 +1,12 @@
 import styles from './MovieTable.module.css';
+import { UserContext } from '../../context/UserContext';
+import { useContext } from 'react';
 
 export default function MovieTable({ movies, onLike }) {
-  const isLoggedIn = false;
+  
+  const { user } = useContext(UserContext);
+
+  const isLoggedIn = user !== null;
 
   return (
     <table className={styles.tableFull}>

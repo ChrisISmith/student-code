@@ -2,13 +2,14 @@ import { useEffect, useState } from 'react';
 import BookService from '../../services/BookService';
 import BookCard from '../../components/BookCard/BookCard';
 import AuthorCard from '../../components/AuthorCard/AuthorCard';
+import { useParams } from 'react-router-dom';
 
 import styles from './AuthorDetailsView.module.css';
 
 export default function AuthorsView() {
-  const [author, setAuthor] = useState([]);
+  const [author, setAuthor] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
-  const authorId = 302203;
+  const { authorId } = useParams();
 
   function getPageData() {
     setIsLoading(true);
@@ -26,25 +27,26 @@ export default function AuthorsView() {
 
   useEffect(() => {
     getPageData();
-    // Disable the linter rule about missing dependencies because passing an empty array is valid to have this effect run only once when the component first mounts
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [authorId]);
+
+  if (isLoading) {
+    return <p>Loading...</p>;
+  }
+
+  if (!author) {
+    return <p>No author data found.</p>;
+  }
 
   return (
     <>
-      {isLoading ? (
-        <p>Loading...</p>
-      ) : (
-        <>
-          <AuthorCard author={author}/>
-          <p className={styles.bookCounter}>Total Books: {author.books.length}</p>
-          <div>
-            {author.books.map((book) => (
-              <BookCard key={book.id} book={book} />
-            ))}
-          </div>
-        </>
-      )}
+      <AuthorCard author={author}/>
+      <p className={styles.bookCounter}>Total Books: {author.books.length}</p>
+      <div>
+        {author.books.map((book) => (
+          <BookCard key={book.id} book={book} />
+        ))}
+      </div>
     </>
   );
 }

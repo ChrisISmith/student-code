@@ -1,10 +1,13 @@
-import { useEffect } from 'react';
+import { useEffect, useContext } from 'react';
 import AppHeader from './components/AppHeader';
 import Nav from './components/Nav/Nav';
 import ViewManager from './components/ViewManager';
 import axios from 'axios';
+import { UserContext } from './context/UserContext';
 
 export default function App() {
+
+  const { setUser } = useContext(UserContext);
 
   // When a user comes back to the app or refreshes the page, check for user/token in local storage and validate it
   useEffect(() => {
@@ -15,6 +18,7 @@ export default function App() {
       // Set the token in the axios default headers
       axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
       // TODO: Assign user to context
+      setUser(user);
     }
   }, []);
 

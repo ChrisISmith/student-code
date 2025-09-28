@@ -26,10 +26,28 @@ export default function MoviesView() {
   function handleLike(userLiked, movieId) {
     if (userLiked) {
       // unlike movie
+      MovieService.unlikeMovie(movieId).then(
+
+        () => {
+        getPageData();
+        }
+      ).catch(
+        (error) => {
+          setNotification( { type: 'error', message: 'Failed to unlike movie.'} );
+        }
+      )
 
     } else {
       // like movie
-      
+      MovieService.likeMovie(movieId).then(
+        () => {
+          getPageData();
+        }
+      ).catch(
+        (error) => {
+          setNotification( { type: 'error', message: 'Failed to like movie.'} );
+        }
+      )
     }
   }
 

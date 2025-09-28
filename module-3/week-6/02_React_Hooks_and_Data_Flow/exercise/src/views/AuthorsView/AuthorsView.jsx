@@ -1,7 +1,7 @@
 import React from 'react';
 import styles from './AuthorsView.module.css';
 import BookService from '../../services/BookService';
-import AuthorCard from '../component/AuthorCard/AuthorCard';
+import AuthorCard from '../../components/AuthorCard/AuthorCard.jsx';
 import { useState } from 'react';
 import { useEffect } from 'react';
 
@@ -15,8 +15,9 @@ export default function AuthorsView() {
 
   useEffect(() => {
     BookService.getAuthors() // Fetch authors when component mounts
-      .then((data) => {
-        setAuthors(data);
+      .then((response) => {
+        console.log(response.data)
+        setAuthors(response.data);
       })
       .catch((error) => {
         console.error('Error fetching authors:', error);

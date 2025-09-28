@@ -5,7 +5,7 @@ import styles from './ProductDetailView.module.css';
 
 export default function ProductDetailView() {
   // TODO: get the ID from the URL
- 
+  const { id } = useParams();
 
   // get the item from inventory
   // THIS WILL NOT WORK WITH A REAL API!!!
@@ -13,6 +13,7 @@ export default function ProductDetailView() {
 
   return (
     <section className={styles.productDetail}>
+      <h1>{id}</h1>
       <article>
         <h2>{item.name}</h2>
         <p className={styles.productType}>Type: {item.itemType}</p>
