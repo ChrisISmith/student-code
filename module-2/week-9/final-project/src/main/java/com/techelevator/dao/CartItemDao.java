@@ -4,33 +4,31 @@ import com.techelevator.model.Cart;
 import com.techelevator.model.CartItem;
 import com.techelevator.model.Item;
 import com.techelevator.model.Product;
+import com.techelevator.model.User;
 
 import java.util.List;
 
 public interface CartItemDao {
 
-    CartItem getCartItemByCartItemId(int cartItemId);
-
-
+    /**
+     * list of car items in a user cart
+     */
     List<CartItem> getCartItems();
 
-
-    CartItem createItem(Item item);
-
-
-
-    CartItem getItemByUserId(int userId);
     /**
-     * Get  cart items associated with a user, ordered by cart_item_id.
+     * Get list of cart items in users cart by cart_item_id.
      * @param userId The id of the user to get cart items from.
      * @return All cart items for a user as CartItem objects in a List.
      */
     List<CartItem> getCartItemsByUserId(int userId);
 
-
+    /**
+     * get a specific item in a user cart by its ID
+      */
+    CartItem getCartItemByCartItemId(int cartItemId);
 
     /**
-     * Add a new cartitem into the datastore.
+     * Add a new cart item into the user cart.
      *
      * @param newCartItem The CartItem object to add.
      * @return The added CartItem object with its new id filled in.
@@ -38,13 +36,20 @@ public interface CartItemDao {
     CartItem createCartItem(CartItem newCartItem);
 
     /**
-     * Update a cart item in the cart datastore. Only called on cart items that
+     * create a new cart item and add it to a user cart
+     */
+    CartItem createItem(Item item);
+
+    /**
+     * Update a cart item quantity in the cart  Only called on cart items that
      * are already in the datastore.
      *
      * @param updatedCartItem The CartItem object to update.
      * @return The updated CartItem object with its new id filled in.
      */
     CartItem updateCartItem(CartItem updatedCartItem);
+
+    CartItem getItemByUserId(int userId);
 
     void removeCartItem(int cartItemId);
 

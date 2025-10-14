@@ -1,11 +1,17 @@
 package com.techelevator.dao;
 
-
 import com.techelevator.model.Product;
 
 import java.util.List;
 
 public interface ProductDao {
+
+    /**
+     * Get all products from the datastore, ordered by product_id.
+     *
+     * @return All products as Product objects in a List.
+     */
+    List<Product> getProducts();
 
     /**
      * Get a product from the datastore that has the given id.
@@ -33,17 +39,6 @@ public interface ProductDao {
      * @return A filled out Product object, or null if the product sku is invalid.
      */
     List<Product> getProductsByProductSku(String productSku, boolean useWildCard);
-
-
-
-    /**
-     * Get all products from the datastore, ordered by product_id.
-     *
-     * @return All products as Product objects in a List.
-     */
-    List<Product> getProducts();
-
-
 
     /**
      * Add a new product into the datastore.

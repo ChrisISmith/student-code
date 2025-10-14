@@ -7,6 +7,7 @@ import RegisterView from './views/RegisterView/RegisterView';
 import Home from './views/Home';
 import PetDetail from './views/PetDetail';
 import AddPet from './views/AddPet'
+import AddParent from './views/AddParent';
 
 export default function App() {
 
@@ -23,6 +24,7 @@ export default function App() {
             <Route path="/" element={ <Home/> }/>
             <Route path="/pet/:id" element={ <PetDetail/> }/>
             <Route path="/add" element={ <AddPet/> }/>
+            <Route path="/add-parent" element= { <AddParent/> }/>
           </Routes>
         </main>
       </BrowserRouter>

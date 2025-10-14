@@ -36,8 +36,7 @@ CREATE TABLE carts_items (
 	product_total int NOT NULL check (product_total>=0),
 	CONSTRAINT PK_cart_items PRIMARY KEY (cart_item_id),
 	CONSTRAINT FK_user_id FOREIGN KEY (user_id) REFERENCES users (user_id),
-	CONSTRAINT FK_product_id FOREIGN KEY (product_id) REFERENCES products (product_id),
-
+	CONSTRAINT FK_product_id FOREIGN KEY (product_id) REFERENCES products (product_id)
 );
 -- *************************************************************************************************
 -- Insert some sample starting data

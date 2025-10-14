@@ -92,23 +92,48 @@ public class PetJdbcDAO implements PetDAO {
         return getPet( petToUpdate.getId() );
     }
 
+
+    public Parent mapRowToParent(SqlRowSet results) {
+        Parent parent = new Parent();
+        parent.setId( results.getInt("id") );
+        parent.setName( results.getString("name"));
+        return parent;
+    }
     @Override
     public List<Parent> getParents() {
-        return null;
+        String sql = "SELECT * FROM parent;";
+        List<Parent> parents = new ArrayList<>();
+        SqlRowSet results = template.queryForRowSet(sql);
+        while(results.next()) {
+            Parent parent = mapRowToParent(results);
+            parents.add(parent);
+        }
+        return parents;
     }
 
     @Override
     public Parent getParent(int parentId) {
-        return null;
+        String sql = "SELECT * from parent where id = ?";
+        Parent parent = null;
+        SqlRowSet results = template.queryForRowSet(sql, parentId);
+        if(results.next()) {
+            parent = mapRowToParent(results);
+        }
+        return parent;
     }
 
     @Override
     public Parent addParent(Parent parent) {
-        return null;
+        String sql = "INSERT INTO parent(name) VALUES(?) RETURNING id;";
+        int newParentId = template.queryForObject(sql, int.class, parent.getName() );
+        return getParent(newParentId);
     }
 
     @Override
     public void link(int parentId, int petId) {
 
     }
+
+
+
 }

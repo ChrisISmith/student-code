@@ -4,6 +4,10 @@ import LoginView from './views/LoginView/LoginView';
 import LogoutView from './views/LogoutView';
 import RegisterView from './views/RegisterView/RegisterView';
 
+import Home from './views/Home';
+import PetDetail from './views/PetDetail';
+import AddPet from './views/AddPet';
+
 export default function App() {
 
   return (
@@ -15,6 +19,10 @@ export default function App() {
             <Route path="/login" element={<LoginView />} />
             <Route path="/logout" element={<LogoutView />} />
             <Route path="/register" element={<RegisterView />} />
+            
+            <Route path="/" element={ <Home/> }/>
+            <Route path="/pet/:id" element={ <PetDetail/> }/>
+            <Route path="/add" element={ <AddPet/> }/>
           </Routes>
         </main>
       </BrowserRouter>

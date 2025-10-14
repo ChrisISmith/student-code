@@ -28,42 +28,6 @@ public class JdbcCartItemDao implements CartItemDao {
     }
 
     @Override
-    public CartItem getCartItemByCartItemId(int cartItemId) {
-        CartItem cartItem = null;
-        String sql = "SELECT cart_item_id, user_id, name, price, quantity" +
-                "FROM carts_items ci" +
-                "JOINS products p ON p.product_id = ci.product_id" +
-                "WHERE cart_item_id = ?;";
-        try {
-            SqlRowSet results = jdbcTemplate.queryForRowSet(sql, cartItemId);
-            if (results.next()) {
-                cartItem = mapRowToCartItem(results);
-            }
-        } catch (CannotGetJdbcConnectionException e) {
-            throw new DaoException("Unable to connect to server or database", e);
-        }
-        return cartItem;
-    }
-
-    @Override
-    public CartItem getItemByUserId(int userId) {
-        CartItem item = null;
-        String sql = "SELECT item_id, user_id, product_id, quantity" +
-                "FROM carts_items" +
-                "WHERE user_id = ?;";
-        try {
-            SqlRowSet results = jdbcTemplate.queryForRowSet(sql, userId);
-            if (results.next()) {
-                item = mapRowToCartItem(results);
-            }
-        } catch (CannotGetJdbcConnectionException e) {
-            throw new DaoException("Unable to connect to server or database", e);
-        }
-        return item;
-
-    }
-
-    @Override
     public List<CartItem> getCartItems() {
         List<CartItem> cartItems = new ArrayList<>();
         String sql = "SELECT cart_item_id, user_id, name, price, quantity" +
@@ -99,8 +63,41 @@ public class JdbcCartItemDao implements CartItemDao {
         return cartItems;
     }
 
+    @Override
+    public CartItem getCartItemByCartItemId(int cartItemId) {
+        CartItem cartItem = null;
+        String sql = "SELECT cart_item_id, user_id, name, price, quantity" +
+                "FROM carts_items ci" +
+                "JOINS products p ON p.product_id = ci.product_id" +
+                "WHERE cart_item_id = ?;";
+        try {
+            SqlRowSet results = jdbcTemplate.queryForRowSet(sql, cartItemId);
+            if (results.next()) {
+                cartItem = mapRowToCartItem(results);
+            }
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        }
+        return cartItem;
+    }
 
+    @Override
+    public CartItem getItemByUserId(int userId) {
+        CartItem item = null;
+        String sql = "SELECT item_id, user_id, product_id, quantity" +
+                "FROM carts_items" +
+                "WHERE user_id = ?;";
+        try {
+            SqlRowSet results = jdbcTemplate.queryForRowSet(sql, userId);
+            if (results.next()) {
+                item = mapRowToCartItem(results);
+            }
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        }
+        return item;
 
+    }
 
     @Override
     public CartItem createCartItem(CartItem newCartItem) {
