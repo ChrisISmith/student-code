@@ -26,8 +26,8 @@ public class JdbcProductDao implements ProductDao {
     @Override
     public Product getProductById(int productId) {
         Product product = null;
-        String sql = "SELECT product_id, name, description, price, image_name " +
-                "FROM product " +
+        String sql = "SELECT product_id, product_sku, name, description, price, image_name " +
+                "FROM products " +
                 "WHERE product_id = ?;";
         try {
             SqlRowSet results = jdbcTemplate.queryForRowSet(sql, productId);
@@ -47,8 +47,8 @@ public class JdbcProductDao implements ProductDao {
     @Override
     public List<Product> getProductsByName(String name, boolean useWildCard) {
         List<Product> products = new ArrayList<>();
-        String sql = "SELECT product_id, name, description, price, image_name " +
-                "FROM product " +
+        String sql = "SELECT product_id, product_sku, name, description, price, image_name " +
+                "FROM products " +
                 "WHERE name ILIKE ?;";
         try {
             if (useWildCard) {
@@ -70,8 +70,8 @@ public class JdbcProductDao implements ProductDao {
     @Override
     public List<Product> getProductsByProductSku(String productSku, boolean useWildCard) {
         List<Product> products = new ArrayList<>();
-        String sql = "SELECT product_id, name, description, price, image_name " +
-                "FROM product " +
+        String sql = "SELECT product_id, product_sku, name, description, price, image_name " +
+                "FROM products " +
                 "WHERE product_sku ILIKE ?;";
         try {
             if (useWildCard) {
@@ -92,9 +92,9 @@ public class JdbcProductDao implements ProductDao {
     @Override
     public List<Product> getProducts() {
         List<Product> products = new ArrayList<>();
-        String sql = "SELECT product_id, name, description, price, image_name " +
-                "FROM product " +
-                "ORDER BY product_id = ?;";
+        String sql = "SELECT product_id, product_sku, name, description, price, image_name " +
+                "FROM products " +
+                "ORDER BY product_id ;";
         try {
             SqlRowSet results = jdbcTemplate.queryForRowSet(sql);
             while (results.next()) {
@@ -114,10 +114,10 @@ public class JdbcProductDao implements ProductDao {
     @Override
     public Product createProduct(Product newProduct) {
         Product incertProduct;
-        String sql = "INSERT INTO products (name, description, price, image_name) " +
-                "VALUES (?,?,?,?) RETURNING product_id;";
+        String sql = "INSERT INTO products (product_sku, name, description, price, image_name) " +
+                "VALUES (?,?,?,?,?) RETURNING product_id;";
         try {
-            int newProductId = jdbcTemplate.queryForObject(sql, int.class, newProduct.getName(),
+            int newProductId = jdbcTemplate.queryForObject(sql, int.class, newProduct.getProductSku(), newProduct.getName(),
                     newProduct.getDescription(), newProduct.getPrice(), newProduct.getImageName());
 
             incertProduct = getProductById(newProductId);
@@ -132,10 +132,10 @@ public class JdbcProductDao implements ProductDao {
     @Override
     public Product updateProduct(Product updatedProduct) {
         Product updateToProduct = null;
-        String sql = "UPDATE products SET name = ?, description = ?, price = ?, image_name = ? " +
+        String sql = "UPDATE products SET product_sku = ?, name = ?, description = ?, price = ?, image_name = ? " +
                 "Where product_id = ?;";
         try {
-            int numberOfRows = jdbcTemplate.update(sql, updatedProduct.getName(), updatedProduct.getDescription(),
+            int numberOfRows = jdbcTemplate.update(sql, updatedProduct.getProductSku(), updatedProduct.getName(), updatedProduct.getDescription(),
                     updatedProduct.getPrice(), updatedProduct.getImageName(), updatedProduct.getProductId());
 
             if (numberOfRows == 0) {

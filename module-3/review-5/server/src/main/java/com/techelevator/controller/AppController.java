@@ -1,6 +1,7 @@
 package com.techelevator.controller;
 
 import com.techelevator.dao.PetDAO;
+import com.techelevator.model.AdoptionDto;
 import com.techelevator.model.Parent;
 import com.techelevator.model.Pet;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -49,6 +50,11 @@ public class AppController {
     @RequestMapping(path="/add-parent", method=RequestMethod.POST)
     public Parent addParent(@RequestBody Parent parent) {
         return petDAO.addParent(parent);
+    }
+
+    @RequestMapping(path="/adopt", method=RequestMethod.PUT)
+    public void adopt(@RequestBody AdoptionDto adoptionDto) {
+        petDAO.link(adoptionDto.getParentId(), adoptionDto.getPetId());
     }
 
 }

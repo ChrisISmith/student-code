@@ -21,6 +21,7 @@ import java.util.List;
 @RequestMapping("/carts_items")
 @RestController
 @PreAuthorize("isAuthenticated()")
+@CrossOrigin
 public class CartItemController {
 
 
@@ -91,21 +92,39 @@ public class CartItemController {
     @DeleteMapping("/{cartItemId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
-    public void removeCartItem(@Valid @PathVariable int cartItemId, Principal principal) {
+    public void removeItem(@Valid @PathVariable int productId, Principal principal) {
         try {
-            CartItem storedCartItem = cartItemDao.getCartItemByCartItemId(cartItemId);
+            CartItem storedCartItem = cartItemDao.getCartItemByproductId(productId);
             String usernameOfLoggedInUser = principal.getName();
             int userIdOfLoggedInUser = userDao.getUserByUsername(usernameOfLoggedInUser).getId();
             if (userIdOfLoggedInUser != storedCartItem.getUserId()) {
                 throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You are not permitted to update a CartItem created by another user.");
             }
-            cartItemDao.removeCartItem(cartItemId);
+            cartItemDao.removeItem(productId);
         } catch (DaoException e) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "CartItem with id, " + cartItemId + ", was not found");
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "CartItem was not found");
         }
-
-
     }
+
+    @DeleteMapping("/{cartItemId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
+    public void emptyCart(@Valid @PathVariable int userId, Principal principal) {
+        try {
+            CartItem storedCartItem = cartItemDao.getItemByUserId(userId);
+            String usernameOfLoggedInUser = principal.getName();
+            int userIdOfLoggedInUser = userDao.getUserByUsername(usernameOfLoggedInUser).getId();
+            if (userIdOfLoggedInUser != storedCartItem.getUserId()) {
+                throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You are not permitted to update a CartItem created by another user.");
+            }
+            cartItemDao.removeItem(userId);
+        } catch (DaoException e) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "CartItem was not found");
+        }
+    }
+
+
+
 
     static private boolean emptyString(String s) {
         // Check if a string is null or empty

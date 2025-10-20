@@ -17,17 +17,22 @@ public class AppController {
     @Autowired
     private CartItemDao cartItemDao;
 
-    @RequestMapping(path="/products", method= RequestMethod.GET)
+    @RequestMapping(path="/all-products", method= RequestMethod.GET)
     public List<Product> getProducts() {
         return productDao.getProducts();
     }
 
-    @RequestMapping(path="/products/{id}", method= RequestMethod.GET)
+    @RequestMapping(path="/get-products/{id}", method= RequestMethod.GET)
     public Product getProduct(@PathVariable int id) {
         return productDao.getProductById(id);
     }
 
-    @RequestMapping(path="/carts_items", method= RequestMethod.GET)
+    @RequestMapping(path="/add-product", method= RequestMethod.POST)
+    public Product createProduct(@RequestBody Product newProduct) {
+        return productDao.createProduct(newProduct);
+    }
+
+    @RequestMapping(path="/all-carts_items", method= RequestMethod.GET)
     public List<CartItem> getCartItems() {
         return cartItemDao.getCartItems();
     }

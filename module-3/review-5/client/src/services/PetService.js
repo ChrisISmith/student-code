@@ -20,5 +20,13 @@ export default {
 
     addParent(parentObject) {
         return axios.post('/add-parent', parentObject);
+    },
+
+    adopt(adoptionObject) {
+        return axios.put('/adopt', adoptionObject);
+    }
+
+    getAllParents() {
+        return axios.get('/parents');
     }
 }

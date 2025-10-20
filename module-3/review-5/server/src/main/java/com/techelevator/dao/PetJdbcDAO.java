@@ -37,7 +37,7 @@ public class PetJdbcDAO implements PetDAO {
     public List<Pet> getPets() {
 
         List<Pet> pets = new ArrayList<>();
-        String sql = "SELECT * FROM pet;";
+        String sql = "SELECT * FROM pet WHERE parent_id=?;";
 
         SqlRowSet results = template.queryForRowSet(sql);
 
@@ -140,6 +140,10 @@ public class PetJdbcDAO implements PetDAO {
 
     @Override
     public void link(int parentId, int petId) {
+
+        String sql = "UPDATE pet SET parent_id = ? WHERE id=?;";
+
+        template.update(sql, parentId, petId);
 
     }
 }

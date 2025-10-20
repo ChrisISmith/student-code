@@ -8,6 +8,7 @@ import Home from './views/Home';
 import PetDetail from './views/PetDetail';
 import AddPet from './views/AddPet';
 import AddParent from './views/AddParent';
+import Adopt from './views/Adopt';
 
 export default function App() {
 
@@ -25,6 +26,7 @@ export default function App() {
             <Route path="/pet/:id" element={ <PetDetail/> }/>
             <Route path="/add" element={ <AddPet/> }/>
             <Route path="/add-parent" element= { <AddParent/> }/>
+            <Route path="/adopt" element = { <Adopt/>}/>
 
           </Routes>
         </main>

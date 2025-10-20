@@ -31,8 +31,8 @@ public class JdbcCartItemDao implements CartItemDao {
         List<CartItem> cartItems = new ArrayList<>();
         String sql = "SELECT cart_item_id, user_id, name, price, quantity" +
                 "FROM carts_items ci" +
-                "JOINS products p ON p.product_id = ci.product_id" +
-                "WHERE cart_item_id = ?;";
+                "JOIN products p ON p.product_id = ci.product_id" +
+                "WHERE user_id = ?;";
         try {
             SqlRowSet results = jdbcTemplate.queryForRowSet(sql);
             while (results.next()) {
@@ -49,7 +49,7 @@ public class JdbcCartItemDao implements CartItemDao {
         List<CartItem> cartItems = new ArrayList<>();
         String sql = "SELECT cart_item_id, user_id, name, price, quantity" +
                 "FROM carts_items ci" +
-                "JOINS products p ON p.product_id = ci.product_id" +
+                "JOIN products p ON p.product_id = ci.product_id" +
                 "WHERE user_id = ?;";
         try {
             SqlRowSet results = jdbcTemplate.queryForRowSet(sql, userId);
@@ -63,14 +63,14 @@ public class JdbcCartItemDao implements CartItemDao {
     }
 
     @Override
-    public CartItem getCartItemByCartItemId(int cartItemId) {
+    public CartItem getCartItemByproductId(int productId) {
         CartItem cartItem = null;
-        String sql = "SELECT cart_item_id, user_id, name, price, quantity" +
-                "FROM carts_items ci" +
-                "JOINS products p ON p.product_id = ci.product_id" +
-                "WHERE cart_item_id = ?;";
+        String sql = "SELECT cart_item_id, p.product_id, user_id, name, price, quantity " +
+                "FROM carts_items ci " +
+                "JOIN products p ON p.product_id = ci.product_id " +
+                "WHERE product_id = ?;";
         try {
-            SqlRowSet results = jdbcTemplate.queryForRowSet(sql, cartItemId);
+            SqlRowSet results = jdbcTemplate.queryForRowSet(sql, productId);
             if (results.next()) {
                 cartItem = mapRowToCartItem(results);
             }
@@ -99,15 +99,33 @@ public class JdbcCartItemDao implements CartItemDao {
     }
 
     @Override
+    public CartItem getCartItemByCartItemId(int CartItemId) {
+        CartItem item = null;
+        String sql = "SELECT item_id, user_id, product_id, quantity" +
+                "FROM carts_items" +
+                "WHERE user_id = ?;";
+        try {
+            SqlRowSet results = jdbcTemplate.queryForRowSet(sql, CartItemId);
+            if (results.next()) {
+                item = mapRowToCartItem(results);
+            }
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        }
+        return item;
+
+    }
+
+    @Override
     public CartItem createCartItem(CartItem newCartItem) {
         CartItem cartItemToAdd = null;
-        String sql = "INSERT INTO carts_items (user_id, product_name, product_price, quantity) " +
-                "VALUES (?,?,?,?) " +
+        String sql = "INSERT INTO carts_items (user_id, product_id,  quantity) " +
+                "VALUES (?,?,?) " +
                 "RETURNING cart_item_id;";
 
         try {
             int cartItemId = jdbcTemplate.queryForObject(sql, int.class, newCartItem.getUserId(),
-                    newCartItem.getProductName(), newCartItem.getProductPrice(), newCartItem.getQuantity());
+                    newCartItem.getProductId(), newCartItem.getQuantity());
 
             cartItemToAdd = getCartItemByCartItemId(cartItemId);
         } catch (CannotGetJdbcConnectionException e) {
@@ -124,7 +142,7 @@ public class JdbcCartItemDao implements CartItemDao {
         String sql = "UPDATE carts_items SET user_id = ?, product_name = ?, product_price = ?, quantity = ? " +
                 "Where cart_item_id = ?;";
         try {
-            int numberOfRows = jdbcTemplate.update(sql, updatedCartItem.getUserId(), updatedCartItem.getProductName(),
+            int numberOfRows = jdbcTemplate.update(sql, updatedCartItem.getUserId(), updatedCartItem.getProductId(),
                     updatedCartItem.getProductPrice(), updatedCartItem.getQuantity(), updatedCartItem.getCartItemId());
 
             if (numberOfRows == 0) {
@@ -141,14 +159,26 @@ public class JdbcCartItemDao implements CartItemDao {
     }
 
     @Override
-    public void removeCartItem(int cartItemId){
+    public void removeItem(int productId){
         try {
             String sql = "DELETE FROM carts_items " +
-                    "WHERE cart_item_id = ?;";
+                    "WHERE product_id = ?;";
 
-            jdbcTemplate.update(sql, cartItemId);
+            jdbcTemplate.update(sql, productId);
         } catch (DataIntegrityViolationException e) {
-            throw new DaoException("Error deleting cartItem " + cartItemId, e);
+            throw new DaoException("Error deleting cartItem " + productId, e);
+        }
+    }
+
+    @Override
+    public void emptyCart(int userId){
+        try {
+            String sql = "DELETE FROM carts_items " +
+                    "WHERE user_id = ?;";
+
+            jdbcTemplate.update(sql, userId);
+        } catch (DataIntegrityViolationException e) {
+            throw new DaoException("Error deleting cartItem " + userId, e);
         }
     }
 
@@ -165,11 +195,12 @@ public class JdbcCartItemDao implements CartItemDao {
 
 
     private CartItem mapRowToCartItem(SqlRowSet rowSet) {
+        //cart_item_id, user_id, name, price, quantity
         CartItem cartItem = new CartItem();
         cartItem.setCartItemId(rowSet.getInt("cart_item_id"));
         cartItem.setUserId(rowSet.getInt("user_id"));
-        cartItem.setProductName(rowSet.getString("product_name"));
-        cartItem.setProductPrice(rowSet.getBigDecimal("product_price"));
+        cartItem.setProductId(rowSet.getInt("product_id"));
+        cartItem.setProductPrice(rowSet.getBigDecimal("price"));
         cartItem.setQuantity(rowSet.getInt("quantity"));
         return cartItem;
     }

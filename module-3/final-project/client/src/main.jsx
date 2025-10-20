@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import axios from 'axios';
 
 import App from './App.jsx';
+import UserProvider from './context/UserProvider.jsx';
 
 /* import fontawesome core */
 import { library } from '@fortawesome/fontawesome-svg-core';
@@ -21,7 +22,7 @@ library.add(faXmark);
 axios.defaults.baseURL = import.meta.env.VITE_REMOTE_API;
 
 createRoot(document.getElementById('root')).render(
-  <StrictMode>
+  <UserProvider>
     <App />
-  </StrictMode>,
+  </UserProvider>,
 );

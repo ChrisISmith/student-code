@@ -1,6 +1,8 @@
 package com.techelevator.model;
 
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -8,21 +10,21 @@ import java.util.List;
 
 public class CartItem {
     private int cartItemId;
-    @NotEmpty
+    @Min(1)
     private int userId;
-    @NotEmpty
-    private String productName;
-    @NotEmpty
+    @Min(1)
+    private int productId;
+    @NotNull
     private BigDecimal productPrice;
-    @NotEmpty
+    @Min(1)
     private int quantity;
 
-    public String getProductName() {
-        return productName;
+    public int getProductId() {
+        return productId;
     }
 
-    public void setProductName(String productName) {
-        this.productName = productName;
+    public void setProductId(int productId) {
+        this.productId = productId;
     }
 
     public BigDecimal getProductPrice() {
@@ -53,7 +55,7 @@ public class CartItem {
         return userId;
     }
 
-    public void setUserId(int saleId) {
+    public void setUserId(int userId) {
         this.userId = userId;
     }
 
@@ -73,10 +75,10 @@ public class CartItem {
     public CartItem() {
     }
 
-    public CartItem(int cartItemId, int userId, String productName, BigDecimal productPrice, int quantity) {
+    public CartItem(int cartItemId, int userId, int productId, BigDecimal productPrice, int quantity) {
         this.cartItemId = cartItemId;
         this.userId = userId;
-        this.productName = productName;
+        this.productId = productId;
         this.productPrice = productPrice;
         this.quantity = quantity;
 

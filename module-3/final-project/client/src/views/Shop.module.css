@@ -1,0 +1,50 @@
+.productInfo {
+    border: solid black 2px;
+    margin: 10px;
+    padding: 5px;
+    border-radius: 10px;
+    background-color: bisque;
+    filter: drop-shadow(5px 5px 5px #888);
+    display: grid;
+    flex: 0 0 350px;
+    flex-direction: column;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+    "sku price"
+    "name name"
+    "image image"
+    ". cart";
+  }
+
+  .sku {
+    grid-area: sku;
+  }
+
+  .price {
+    grid-area: price;
+    justify-self: right;
+  }  
+
+  .name {
+    grid-area: name;
+  }
+
+  .image {
+    grid-area: image;
+    width: 350px;
+    height: 250px;
+    justify-self: center;
+  }
+
+  .cart {
+    grid-area: cart;
+    justify-self: right;
+  }
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+}
+.background {
+    background-color: aquamarine;
+}

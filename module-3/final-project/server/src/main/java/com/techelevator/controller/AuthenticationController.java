@@ -36,6 +36,8 @@ public class AuthenticationController {
 
     @RequestMapping(path = "/login", method = RequestMethod.POST)
     public LoginResponseDto login(@Valid @RequestBody LoginDto loginDto) {
+
+        System.out.println(loginDto);
         try {
             UsernamePasswordAuthenticationToken authenticationToken =
                     new UsernamePasswordAuthenticationToken(loginDto.getUsername(), loginDto.getPassword());
@@ -45,6 +47,8 @@ public class AuthenticationController {
             String jwt = tokenProvider.createToken(authentication, false);
 
             User user = userDao.getUserByUsername(loginDto.getUsername());
+        System.out.println("request ended");
+        System.out.println(user.getName());
             return new LoginResponseDto(jwt, user);
         }
         catch (DaoException e) {

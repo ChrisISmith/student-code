@@ -25,6 +25,8 @@ public interface CartItemDao {
     /**
      * get a specific item in a user cart by its ID
      */
+    CartItem getCartItemByproductId(int productId);
+
     CartItem getCartItemByCartItemId(int cartItemId);
 
     /**
@@ -50,8 +52,9 @@ public interface CartItemDao {
 
     CartItem getItemByUserId(int userId);
 
-    void removeCartItem(int cartItemId);
+    void removeItem(int productId);
 
+    void emptyCart(int userId);
 
 
 }
